@@ -1,0 +1,15 @@
+﻿{
+  "name": "supervision-audit",
+  "version": "1.0.0",
+  "description": "مدقق تقارير الإشراف والمخالفات - قوات أمن المنشآت",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
