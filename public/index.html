@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
@@ -931,7 +931,7 @@
       <button class="tab-btn active" data-tab="auditTab" type="button">تحليل التقارير والمخالفات</button>
       <button class="tab-btn" data-tab="violatorsTab" type="button">الأشخاص المخالفين</button>
       <button class="tab-btn" data-tab="rulesTab" type="button">ضوابط آلية التقييم المعتمدة</button>
-      <button class="tab-btn" data-tab="settingsTab" type="button">الإعدادات</button>
+      <button class="tab-btn" id="settingsTabBtn" data-tab="settingsTab" type="button">الإعدادات</button>
     </div>
     <span class="muted" id="statusHint">جاهز لاستقبال التقارير</span>
   </div>
@@ -1122,6 +1122,8 @@ const loginFormEl = document.getElementById('loginForm');
 const loginAlertEl = document.getElementById('loginAlert');
 const logoPickerEl = document.getElementById('logoPicker');
 const employeeAccessBtnEl = document.getElementById('toggleEmployeeAccessBtn');
+const settingsTabBtnEl = document.getElementById('settingsTabBtn');
+const settingsTabSectionEl = document.getElementById('settingsTab');
 const searchBarSectionEl = document.getElementById('searchBarSection');
 const reportSearchInputEl = document.getElementById('reportSearchInput');
 const searchCountBadgeEl = document.getElementById('searchCountBadge');
@@ -1133,6 +1135,38 @@ let activeViolatorCountTab = null;
 let analyzedItemsCache = [];
 let currentRole = 'owner';
 
+function isOwner() {
+  return currentRole === 'owner';
+}
+
+function switchToTab(tabId) {
+  if (tabId === 'settingsTab' && !isOwner()) {
+    showToast('صلاحية الإعدادات متاحة للمشرف فقط');
+    tabId = 'auditTab';
+  }
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tab === tabId);
+  });
+  document.querySelectorAll('.tab-content').forEach((sec) => {
+    sec.classList.toggle('hidden', sec.id !== tabId);
+  });
+  if (tabId === 'settingsTab' && isOwner()) {
+    renderAccessSettings();
+  }
+}
+
+function applyRolePermissions() {
+  const ownerMode = isOwner();
+  document.getElementById('activeUserBadge').textContent = ownerMode ? 'المشرف' : 'الموظف';
+  if (settingsTabBtnEl) {
+    settingsTabBtnEl.classList.toggle('hidden', !ownerMode);
+  }
+  if (!ownerMode && settingsTabSectionEl) {
+    settingsTabSectionEl.classList.add('hidden');
+  }
+  switchToTab('auditTab');
+}
+
 function hideSplashImmediately() {
   if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
   if (splashFinishTimer) { clearTimeout(splashFinishTimer); splashFinishTimer = null; }
@@ -1141,10 +1175,10 @@ function hideSplashImmediately() {
 
 function revealAppShell(role) {
   currentRole = role;
-  document.getElementById('activeUserBadge').textContent = role === 'owner' ? 'المشرف' : 'الموظف';
   loginScreenEl.classList.add('hidden');
   appShellEl.classList.remove('hidden');
-  renderAccessSettings();
+  applyRolePermissions();
+  if (isOwner()) renderAccessSettings();
 }
 
 function enterAppWithSplash(role) {
@@ -1244,16 +1278,16 @@ document.getElementById('logoutBtn').addEventListener('click', showLoginScreen);
 
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.tab-content').forEach((sec) => sec.classList.add('hidden'));
-    document.getElementById(btn.dataset.tab).classList.remove('hidden');
-    if (btn.dataset.tab === 'settingsTab') renderAccessSettings();
+    switchToTab(btn.dataset.tab);
   });
 });
 
-document.getElementById('pickLogoBtn').addEventListener('click', () => logoPickerEl.click());
+document.getElementById('pickLogoBtn').addEventListener('click', () => {
+  if (!isOwner()) return;
+  logoPickerEl.click();
+});
 logoPickerEl.addEventListener('change', (e) => {
+  if (!isOwner()) return;
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
@@ -1266,16 +1300,19 @@ logoPickerEl.addEventListener('change', (e) => {
 });
 
 document.getElementById('resetLogoBtn').addEventListener('click', () => {
+  if (!isOwner()) return;
   localStorage.removeItem(STORAGE_KEYS.logoB64);
   syncLogos();
   showToast('تمت استعادة اللوقو الافتراضي');
 });
 
 document.getElementById('replaySplashBtn').addEventListener('click', () => {
+  if (!isOwner()) return;
   enterAppWithSplash(currentRole);
 });
 
 document.getElementById('savePassBtn').addEventListener('click', () => {
+  if (!isOwner()) return;
   const adminVal = document.getElementById('newAdminPassInput').value;
   const employeeVal = document.getElementById('newEmployeePassInput').value;
 
@@ -1311,6 +1348,7 @@ function renderAccessSettings() {
 }
 
 employeeAccessBtnEl.addEventListener('click', () => {
+  if (!isOwner()) return;
   const nextState = !isEmployeeAccessEnabled();
   localStorage.setItem(STORAGE_KEYS.employeeAccess, String(nextState));
   renderAccessSettings();
