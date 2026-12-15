@@ -1051,11 +1051,11 @@
           <p class="muted" style="margin-top:0;">حدّث كلمة مرور المشرف وكلمة مرور الموظف.</p>
           <div class="field-group">
             <label for="newAdminPassInput">كلمة مرور المشرف الجديدة</label>
-            <input type="password" id="newAdminPassInput" placeholder="الافتراضية: admin123" />
+            <input type="password" id="newAdminPassInput" placeholder="الافتراضية: SupNajd@2026" />
           </div>
           <div class="field-group">
             <label for="newEmployeePassInput">كلمة مرور الموظف الجديدة</label>
-            <input type="password" id="newEmployeePassInput" placeholder="الافتراضية: member123" />
+            <input type="password" id="newEmployeePassInput" placeholder="الافتراضية: EmpNajd@2026" />
           </div>
           <button id="savePassBtn" class="success mini-copy" type="button">حفظ كلمات المرور</button>
         </div>
@@ -1100,11 +1100,11 @@ function normKey(v) {
 }
 
 function getAdminPass() {
-  return localStorage.getItem(STORAGE_KEYS.adminPass) || 'admin123';
+  return localStorage.getItem(STORAGE_KEYS.adminPass) || 'SupNajd@2026';
 }
 
 function getEmployeePass() {
-  return localStorage.getItem(STORAGE_KEYS.employeePass) || localStorage.getItem('audit_member_pass_v1') || 'member123';
+  return localStorage.getItem(STORAGE_KEYS.employeePass) || localStorage.getItem('audit_member_pass_v1') || 'EmpNajd@2026';
 }
 
 function isEmployeeAccessEnabled() {
