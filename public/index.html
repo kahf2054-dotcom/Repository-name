@@ -848,27 +848,148 @@
 
   .hidden { display: none !important; }
 
-  .toast {
+  /* ===== 1. إشعارات منبثقة أنيقة (Toast Notifications) ===== */
+  .toast-container {
     position: fixed;
     bottom: 24px;
-    left: 24px;
-    background: linear-gradient(180deg, #388e3c 0%, #235d27 100%);
-    color: #fff;
-    border: 1px solid var(--accent-gold);
-    padding: 10px 20px;
-    border-radius: 11px;
-    font-weight: 700;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-    opacity: 0;
-    transform: translateY(16px);
-    transition: all 0.22s ease;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     pointer-events: none;
-    z-index: 9999;
+    align-items: center;
   }
-  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .toast-item {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    min-width: 240px;
+    max-width: min(92vw, 460px);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(20, 29, 23, 0.96) 0%, rgba(10, 14, 11, 0.98) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.72),
+      0 0 22px rgba(212, 175, 55, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--accent-cream);
+    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toast-item.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .toast-item.hide {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  .toast-item::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 12px var(--accent-gold);
+    flex-shrink: 0;
+  }
+
+  .toast-item.toast-error {
+    border-color: rgba(255, 110, 110, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 110, 110, 0.15);
+  }
+
+  .toast-item.toast-error::before {
+    background: #ff8a8a;
+    box-shadow: 0 0 12px #ff8a8a;
+  }
+
+  .toast-item.toast-success {
+    border-color: rgba(76, 175, 80, 0.6);
+  }
+
+  .toast-item.toast-success::before {
+    background: var(--accent-green-bright);
+    box-shadow: 0 0 12px var(--accent-green-bright);
+  }
+
+  .toast-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(212, 175, 55, 0.16) 50%, transparent 75%);
+    transform: translateX(120%);
+    animation: toastShimmer 1.6s ease 0.15s forwards;
+    pointer-events: none;
+  }
+
+  @keyframes toastShimmer {
+    to { transform: translateX(-120%); }
+  }
+
+  /* ===== 2. تأثير بريق وتوهج ذكي للبطاقات (Spotlight Hover) ===== */
+  .kpi-box,
+  .report-card,
+  .violator-tile,
+  .member-card {
+    position: relative;
+    overflow: hidden;
+    --spot-x: 50%;
+    --spot-y: 50%;
+  }
+
+  .kpi-box::after,
+  .report-card::after,
+  .violator-tile::after,
+  .member-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    background: radial-gradient(
+      280px circle at var(--spot-x) var(--spot-y),
+      rgba(212, 175, 55, 0.13),
+      rgba(76, 175, 80, 0.07) 42%,
+      transparent 72%
+    );
+  }
+
+  .kpi-box:hover::after,
+  .report-card:hover::after,
+  .violator-tile:hover::after,
+  .member-card:hover::after {
+    opacity: 1;
+  }
+
+  .kpi-box > *,
+  .report-card > *,
+  .violator-tile > *,
+  .member-card > * {
+    position: relative;
+    z-index: 1;
+  }
 </style>
 </head>
 <body>
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
 <div id="splashScreen" class="splash-overlay" title="اضغط في أي مكان للانتقال للواجهة">
   <div class="splash-emblem-wrap">
@@ -1078,8 +1199,6 @@
   </div>
 </div>
 
-<div id="toast" class="toast">تم النسخ بنجاح</div>
-
 <script>
 const STORAGE_KEYS = {
   adminPass: 'audit_admin_pass_v1',
@@ -1115,7 +1234,6 @@ function isEmployeeAccessEnabled() {
 }
 
 const splashScreenEl = document.getElementById('splashScreen');
-const toastEl = document.getElementById('toast');
 const loginScreenEl = document.getElementById('loginScreen');
 const appShellEl = document.getElementById('appShell');
 const loginFormEl = document.getElementById('loginForm');
@@ -1135,13 +1253,61 @@ let activeViolatorCountTab = null;
 let analyzedItemsCache = [];
 let currentRole = 'owner';
 
+/* ===== 1. دالة الإشعارات العائمة (Toast) ===== */
+function showToast(msg, type = 'gold', duration = 2400) {
+  const container = document.getElementById('toastContainer');
+  if (!container || !msg) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast-item ${type === 'error' ? 'toast-error' : type === 'success' ? 'toast-success' : ''}`;
+  toast.textContent = msg;
+  container.appendChild(toast);
+
+  requestAnimationFrame(() => toast.classList.add('show'));
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    toast.classList.add('hide');
+    setTimeout(() => toast.remove(), 360);
+  }, duration);
+}
+
+/* ===== 2. تتبع الماوس لتوهج البطاقات (Spotlight Hover) ===== */
+document.addEventListener('pointermove', (e) => {
+  const card = e.target.closest('.kpi-box, .report-card, .violator-tile, .member-card');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+});
+
+/* ===== 3. العدّاد الرقمي المتحرك للإحصائيات ===== */
+function animateCounter(el, targetValue, duration = 680) {
+  if (!el) return;
+  const end = Number(targetValue || 0);
+  const startTime = performance.now();
+
+  const step = (now) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = String(Math.round(end * eased));
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = String(end);
+    }
+  };
+
+  requestAnimationFrame(step);
+}
+
 function isOwner() {
   return currentRole === 'owner';
 }
 
 function switchToTab(tabId) {
   if (tabId === 'settingsTab' && !isOwner()) {
-    showToast('صلاحية الإعدادات متاحة للمشرف فقط');
+    showToast('صلاحية الإعدادات متاحة للمشرف فقط', 'error');
     tabId = 'auditTab';
   }
   document.querySelectorAll('.tab-btn').forEach((b) => {
@@ -1222,17 +1388,11 @@ function syncLogos() {
   });
 }
 
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  setTimeout(() => toastEl.classList.remove('show'), 2200);
-}
-
 async function copyText(text) {
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
-    showToast('تم النسخ إلى الحافظة');
+    showToast('تم النسخ إلى الحافظة بنجاح', 'success', 2000);
   } catch (_) {}
 }
 
@@ -1256,7 +1416,7 @@ loginFormEl.addEventListener('submit', (e) => {
   if (password === getAdminPass()) {
     hideLoginAlert();
     enterAppWithSplash('owner');
-    showToast('مرحباً بالمشرف');
+    showToast('مرحباً بالمشرف', 'gold');
     return;
   }
 
@@ -1267,7 +1427,7 @@ loginFormEl.addEventListener('submit', (e) => {
     }
     hideLoginAlert();
     enterAppWithSplash('employee');
-    showToast('مرحباً بالموظف');
+    showToast('مرحباً بالموظف', 'gold');
     return;
   }
 
@@ -1294,7 +1454,7 @@ logoPickerEl.addEventListener('change', (e) => {
   reader.onload = () => {
     try { localStorage.setItem(STORAGE_KEYS.logoB64, reader.result); } catch (_) {}
     syncLogos();
-    showToast('تم تحديث اللوقو بنجاح');
+    showToast('تم تحديث اللوقو بنجاح', 'success');
   };
   reader.readAsDataURL(file);
 });
@@ -1303,7 +1463,7 @@ document.getElementById('resetLogoBtn').addEventListener('click', () => {
   if (!isOwner()) return;
   localStorage.removeItem(STORAGE_KEYS.logoB64);
   syncLogos();
-  showToast('تمت استعادة اللوقو الافتراضي');
+  showToast('تمت استعادة اللوقو الافتراضي', 'gold');
 });
 
 document.getElementById('replaySplashBtn').addEventListener('click', () => {
@@ -1317,20 +1477,20 @@ document.getElementById('savePassBtn').addEventListener('click', () => {
   const employeeVal = document.getElementById('newEmployeePassInput').value;
 
   if (!adminVal && !employeeVal) {
-    showToast('أدخل كلمة مرور جديدة لحفظها');
+    showToast('أدخل كلمة مرور جديدة لحفظها', 'error');
     return;
   }
 
   if (adminVal) {
     if (adminVal.length < 4) {
-      showToast('كلمة مرور المشرف يجب أن تكون 4 أحرف على الأقل');
+      showToast('كلمة مرور المشرف يجب أن تكون 4 أحرف على الأقل', 'error');
       return;
     }
     localStorage.setItem(STORAGE_KEYS.adminPass, adminVal);
   }
   if (employeeVal) {
     if (employeeVal.length < 4) {
-      showToast('كلمة مرور الموظف يجب أن تكون 4 أحرف على الأقل');
+      showToast('كلمة مرور الموظف يجب أن تكون 4 أحرف على الأقل', 'error');
       return;
     }
     localStorage.setItem(STORAGE_KEYS.employeePass, employeeVal);
@@ -1338,7 +1498,7 @@ document.getElementById('savePassBtn').addEventListener('click', () => {
 
   document.getElementById('newAdminPassInput').value = '';
   document.getElementById('newEmployeePassInput').value = '';
-  showToast('تم حفظ كلمات المرور بنجاح');
+  showToast('تم حفظ كلمات المرور بنجاح', 'success');
 });
 
 function renderAccessSettings() {
@@ -1352,7 +1512,7 @@ employeeAccessBtnEl.addEventListener('click', () => {
   const nextState = !isEmployeeAccessEnabled();
   localStorage.setItem(STORAGE_KEYS.employeeAccess, String(nextState));
   renderAccessSettings();
-  showToast(nextState ? 'تم تفعيل دخول الموظف' : 'تم إيقاف دخول الموظف');
+  showToast(nextState ? 'تم تفعيل دخول الموظف' : 'تم إيقاف دخول الموظف', nextState ? 'success' : 'gold');
 });
 
 function cleanDisplay(str) {
@@ -1827,7 +1987,7 @@ function renderViolatorsByCount(violatorMap) {
 function runAnalysis() {
   const raw = document.getElementById('reportsInput').value.trim();
   if (!raw) {
-    showToast('الرجاء لصق نص التقارير أولاً');
+    showToast('الرجاء لصق نص التقارير أولاً', 'error');
     return;
   }
 
@@ -1843,6 +2003,7 @@ function runAnalysis() {
     searchBarSectionEl.classList.add('hidden');
     resultsContainer.innerHTML = '<div class="violations-box"><div class="violation-item">لم يتم التعرف على أي تقرير إشراف في النص المدخل.</div></div>';
     document.getElementById('violatorsContainer').innerHTML = '<p class="muted">لم يتم العثور على تقارير صالحة للتحليل.</p>';
+    showToast('لم يتم التعرف على أي تقرير إشراف', 'error');
     return;
   }
 
@@ -1931,12 +2092,14 @@ function runAnalysis() {
   renderFilteredResults();
   renderViolatorsByCount(violatorMap);
 
-  document.getElementById('kpiReports').textContent = parsedReports.length;
-  document.getElementById('kpiClean').textContent = cleanCount;
-  document.getElementById('kpiErrors').textContent = errorCount;
-  document.getElementById('kpiMembers').textContent = totalMembers;
   document.getElementById('kpiSection').classList.remove('hidden');
+  animateCounter(document.getElementById('kpiReports'), parsedReports.length, 620);
+  animateCounter(document.getElementById('kpiClean'), cleanCount, 680);
+  animateCounter(document.getElementById('kpiErrors'), errorCount, 720);
+  animateCounter(document.getElementById('kpiMembers'), totalMembers, 820);
+
   document.getElementById('statusHint').textContent = `تم فحص ${parsedReports.length} تقرير • ${errorCount} بها مخالفات`;
+  showToast(`تم فحص ${parsedReports.length} تقرير بنجاح`, 'gold', 2400);
 }
 
 document.getElementById('analyzeBtn').addEventListener('click', runAnalysis);
@@ -1949,6 +2112,7 @@ document.getElementById('clearAllBtn').addEventListener('click', () => {
   document.getElementById('violatorsContainer').innerHTML = '<p class="muted">قم بفحص التقارير أولاً من تبويب «تحليل التقارير والمخالفات».</p>';
   document.getElementById('kpiSection').classList.add('hidden');
   document.getElementById('statusHint').textContent = 'جاهز لاستقبال التقارير';
+  showToast('تم مسح البيانات بنجاح', 'gold', 1900);
 });
 
 syncLogos();
