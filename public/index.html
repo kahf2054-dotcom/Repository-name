@@ -396,6 +396,36 @@
 
   button.mini-copy { padding: 6px 13px; font-size: 0.8rem; border-radius: 9px; }
 
+  .filter-toggle-btn.active {
+    background: linear-gradient(180deg, #c29a27 0%, #8e6e14 100%);
+    color: #090c0a;
+    border-color: #f3d778;
+  }
+
+  .select-supervisor-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    color: var(--accent-cream);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .select-supervisor-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-gold);
+    cursor: pointer;
+    margin: 0;
+  }
+
   .tab-btn {
     background: transparent;
     color: var(--text-secondary);
@@ -539,6 +569,7 @@
 
   .report-card.has-error { border-right: 4px solid #ef4444; }
   .report-card.is-clean { border-right: 4px solid var(--accent-green-bright); }
+  .report-card.is-selected { box-shadow: 0 0 0 1.5px rgba(212, 175, 55, 0.55), 0 14px 32px rgba(0, 0, 0, 0.55); }
 
   .report-head {
     display: flex;
@@ -889,15 +920,8 @@
     transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .toast-item.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .toast-item.hide {
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
-  }
+  .toast-item.show { opacity: 1; transform: translateY(0) scale(1); }
+  .toast-item.hide { opacity: 0; transform: translateY(12px) scale(0.96); }
 
   .toast-item::before {
     content: "";
@@ -913,20 +937,9 @@
     border-color: rgba(255, 110, 110, 0.55);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 110, 110, 0.15);
   }
-
-  .toast-item.toast-error::before {
-    background: #ff8a8a;
-    box-shadow: 0 0 12px #ff8a8a;
-  }
-
-  .toast-item.toast-success {
-    border-color: rgba(76, 175, 80, 0.6);
-  }
-
-  .toast-item.toast-success::before {
-    background: var(--accent-green-bright);
-    box-shadow: 0 0 12px var(--accent-green-bright);
-  }
+  .toast-item.toast-error::before { background: #ff8a8a; box-shadow: 0 0 12px #ff8a8a; }
+  .toast-item.toast-success { border-color: rgba(76, 175, 80, 0.6); }
+  .toast-item.toast-success::before { background: var(--accent-green-bright); box-shadow: 0 0 12px var(--accent-green-bright); }
 
   .toast-item::after {
     content: "";
@@ -938,9 +951,7 @@
     pointer-events: none;
   }
 
-  @keyframes toastShimmer {
-    to { transform: translateX(-120%); }
-  }
+  @keyframes toastShimmer { to { transform: translateX(-120%); } }
 
   /* ===== 2. تأثير بريق وتوهج ذكي للبطاقات (Spotlight Hover) ===== */
   .kpi-box,
@@ -975,17 +986,12 @@
   .kpi-box:hover::after,
   .report-card:hover::after,
   .violator-tile:hover::after,
-  .member-card:hover::after {
-    opacity: 1;
-  }
+  .member-card:hover::after { opacity: 1; }
 
   .kpi-box > *,
   .report-card > *,
   .violator-tile > *,
-  .member-card > * {
-    position: relative;
-    z-index: 1;
-  }
+  .member-card > * { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -1097,6 +1103,9 @@
         />
       </div>
       <div class="search-meta-wrap">
+        <span class="meta-pill" id="selectedCountBadge">المحددين: 0</span>
+        <button type="button" id="filterSelectedReportsBtn" class="secondary mini-copy filter-toggle-btn">تصفية المحددين</button>
+        <button type="button" id="clearSelectedReportsBtn" class="secondary mini-copy">إلغاء التحديد</button>
         <span class="meta-pill" id="searchCountBadge">النتائج: 0</span>
         <button type="button" id="clearSearchBtn" class="secondary mini-copy">مسح البحث</button>
       </div>
@@ -1246,11 +1255,17 @@ const searchBarSectionEl = document.getElementById('searchBarSection');
 const reportSearchInputEl = document.getElementById('reportSearchInput');
 const searchCountBadgeEl = document.getElementById('searchCountBadge');
 const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+const selectedCountBadgeEl = document.getElementById('selectedCountBadge');
+const filterSelectedReportsBtnEl = document.getElementById('filterSelectedReportsBtn');
+const clearSelectedReportsBtnEl = document.getElementById('clearSelectedReportsBtn');
 
 let splashTimer = null;
 let splashFinishTimer = null;
-let activeViolatorCountTab = null;
+let activeViolatorCountTab = null; // 'SELECTED' or number
 let analyzedItemsCache = [];
+let violatorMapCache = new Map();
+let selectedSupervisorKeys = new Set();
+let filterOnlySelectedReports = false;
 let currentRole = 'owner';
 
 /* ===== 1. دالة الإشعارات العائمة (Toast) ===== */
@@ -1299,6 +1314,16 @@ function animateCounter(el, targetValue, duration = 680) {
   };
 
   requestAnimationFrame(step);
+}
+
+function getSupervisorKey(rep) {
+  return normKey(rep.supId || rep.supName);
+}
+
+function syncSelectionUI() {
+  selectedCountBadgeEl.textContent = `المحددين: ${selectedSupervisorKeys.size}`;
+  filterSelectedReportsBtnEl.classList.toggle('active', filterOnlySelectedReports);
+  filterSelectedReportsBtnEl.textContent = filterOnlySelectedReports ? 'عرض الكل' : 'تصفية المحددين';
 }
 
 function isOwner() {
@@ -1656,8 +1681,11 @@ function finalizeMember(m, list) {
 
 function buildReportCard(item, dupSet) {
   const { rep, errors, hasError, copySummary } = item;
+  const supKey = getSupervisorKey(rep);
+  const isSelected = supKey ? selectedSupervisorKeys.has(supKey) : false;
+
   const card = document.createElement('div');
-  card.className = `report-card ${hasError ? 'has-error' : 'is-clean'}`;
+  card.className = `report-card ${hasError ? 'has-error' : 'is-clean'}${isSelected ? ' is-selected' : ''}`;
 
   const head = document.createElement('div');
   head.className = 'report-head';
@@ -1671,6 +1699,29 @@ function buildReportCard(item, dupSet) {
     <span>${rep.supName}</span>
     ${rep.supId ? `<span class="id-pill">ID: ${rep.supId}</span>` : ''}
   `;
+
+  if (supKey) {
+    const selectLabel = document.createElement('label');
+    selectLabel.className = 'select-supervisor-label';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = isSelected;
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        selectedSupervisorKeys.add(supKey);
+      } else {
+        selectedSupervisorKeys.delete(supKey);
+      }
+      syncSelectionUI();
+      renderFilteredResults();
+      renderViolatorsByCount(violatorMapCache);
+    });
+    const span = document.createElement('span');
+    span.textContent = 'تحديد المشرف';
+    selectLabel.appendChild(checkbox);
+    selectLabel.appendChild(span);
+    title.appendChild(selectLabel);
+  }
 
   const meta = document.createElement('div');
   meta.className = 'meta-row';
@@ -1803,6 +1854,7 @@ function getItemSearchHaystack(item) {
 function renderFilteredResults() {
   const resultsContainer = document.getElementById('resultsContainer');
   resultsContainer.innerHTML = '';
+  syncSelectionUI();
 
   if (analyzedItemsCache.length === 0) {
     searchBarSectionEl.classList.add('hidden');
@@ -1813,14 +1865,22 @@ function renderFilteredResults() {
   const rawQuery = reportSearchInputEl.value.trim();
   const qNorm = normKey(rawQuery.replace(/^#/, ''));
 
-  const filtered = qNorm
-    ? analyzedItemsCache.filter((it) => getItemSearchHaystack(it).includes(qNorm))
-    : analyzedItemsCache;
+  const filtered = analyzedItemsCache.filter((it) => {
+    if (filterOnlySelectedReports) {
+      const supKey = getSupervisorKey(it.rep);
+      if (!supKey || !selectedSupervisorKeys.has(supKey)) return false;
+    }
+    if (qNorm && !getItemSearchHaystack(it).includes(qNorm)) return false;
+    return true;
+  });
 
   searchCountBadgeEl.textContent = `النتائج: ${filtered.length} من ${analyzedItemsCache.length}`;
 
   if (filtered.length === 0) {
-    resultsContainer.innerHTML = `<div class="violations-box"><div class="violation-item">لا توجد تقارير مطابقة للبحث "${rawQuery}".</div></div>`;
+    const emptyMsg = filterOnlySelectedReports
+      ? 'لا توجد تقارير مطابقة ضمن المشرفين المحددين.'
+      : `لا توجد تقارير مطابقة للبحث "${rawQuery}".`;
+    resultsContainer.innerHTML = `<div class="violations-box"><div class="violation-item">${emptyMsg}</div></div>`;
     return;
   }
 
@@ -1834,6 +1894,25 @@ clearSearchBtnEl.addEventListener('click', () => {
   reportSearchInputEl.value = '';
   renderFilteredResults();
   reportSearchInputEl.focus();
+});
+
+filterSelectedReportsBtnEl.addEventListener('click', () => {
+  if (!filterOnlySelectedReports && selectedSupervisorKeys.size === 0) {
+    showToast('حدد مشرفاً واحداً على الأقل أولاً', 'error');
+    return;
+  }
+  filterOnlySelectedReports = !filterOnlySelectedReports;
+  renderFilteredResults();
+});
+
+clearSelectedReportsBtnEl.addEventListener('click', () => {
+  selectedSupervisorKeys.clear();
+  filterOnlySelectedReports = false;
+  if (activeViolatorCountTab === 'SELECTED') activeViolatorCountTab = null;
+  syncSelectionUI();
+  renderFilteredResults();
+  renderViolatorsByCount(violatorMapCache);
+  showToast('تم إلغاء تحديد المشرفين', 'gold', 1800);
 });
 
 function formatNameWithLines(rawName) {
@@ -1855,11 +1934,13 @@ function renderViolatorsByCount(violatorMap) {
   const container = document.getElementById('violatorsContainer');
   container.innerHTML = '';
 
-  const people = Array.from(violatorMap.values()).filter((p) => p.reports.size > 0);
+  const people = Array.from((violatorMap || new Map()).values()).filter((p) => p.reports.size > 0);
   if (people.length === 0) {
     container.innerHTML = '<div class="clean-banner">لا يوجد مشرفون مخالفون ضمن التقارير المفحوصة.</div>';
     return;
   }
+
+  const selectedViolators = people.filter((p) => selectedSupervisorKeys.has(p.key));
 
   const buckets = new Map();
   for (const p of people) {
@@ -1869,7 +1950,9 @@ function renderViolatorsByCount(violatorMap) {
   }
 
   const sortedCounts = Array.from(buckets.keys()).sort((a, b) => a - b);
-  if (!sortedCounts.includes(activeViolatorCountTab)) {
+  if (activeViolatorCountTab === 'SELECTED' && selectedViolators.length === 0) {
+    activeViolatorCountTab = sortedCounts[0];
+  } else if (!sortedCounts.includes(activeViolatorCountTab) && activeViolatorCountTab !== 'SELECTED') {
     activeViolatorCountTab = sortedCounts[0];
   }
 
@@ -1878,9 +1961,10 @@ function renderViolatorsByCount(violatorMap) {
 
   const stage = document.createElement('div');
 
-  function drawStage(countKey) {
+  function drawStage(tabKey) {
     stage.innerHTML = '';
-    const list = buckets.get(countKey) || [];
+    const isSelectedTab = tabKey === 'SELECTED';
+    const list = isSelectedTab ? selectedViolators : (buckets.get(tabKey) || []);
 
     const bucketCard = document.createElement('div');
     bucketCard.className = 'violator-bucket-card';
@@ -1898,11 +1982,21 @@ function renderViolatorsByCount(violatorMap) {
 
     const heading = document.createElement('div');
     heading.className = 'violator-bucket-heading';
-    heading.innerHTML = `عدد تقارير الإشراف المخالفة: ${countKey} <span>(${list.length} مشرف)</span>`;
+    if (isSelectedTab) {
+      heading.innerHTML = `المشرفون المخالفون المحددين <span>(${list.length} مشرف)</span>`;
+    } else {
+      heading.innerHTML = `عدد تقارير الإشراف المخالفة: ${tabKey} <span>(${list.length} مشرف)</span>`;
+    }
 
     topRow.appendChild(copyAllBtn);
     topRow.appendChild(heading);
     bucketCard.appendChild(topRow);
+
+    if (list.length === 0) {
+      bucketCard.innerHTML += '<p class="muted" style="margin:0;">لا يوجد مشرفون مخالفون ضمن التحديد الحالي.</p>';
+      stage.appendChild(bucketCard);
+      return;
+    }
 
     const grid = document.createElement('div');
     grid.className = 'violator-grid';
@@ -1965,6 +2059,19 @@ function renderViolatorsByCount(violatorMap) {
     stage.appendChild(bucketCard);
   }
 
+  // تبويب المحددين (ينحصر في المخالفين فقط)
+  const selectedBtn = document.createElement('button');
+  selectedBtn.type = 'button';
+  selectedBtn.className = `subtab-btn ${activeViolatorCountTab === 'SELECTED' ? 'active' : ''}`;
+  selectedBtn.textContent = `المحددين (${selectedViolators.length})`;
+  selectedBtn.addEventListener('click', () => {
+    activeViolatorCountTab = 'SELECTED';
+    subTabsBar.querySelectorAll('.subtab-btn').forEach((b) => b.classList.remove('active'));
+    selectedBtn.classList.add('active');
+    drawStage('SELECTED');
+  });
+  subTabsBar.appendChild(selectedBtn);
+
   sortedCounts.forEach((cnt) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -2000,6 +2107,7 @@ function runAnalysis() {
 
   if (blocks.length === 0) {
     analyzedItemsCache = [];
+    violatorMapCache = new Map();
     searchBarSectionEl.classList.add('hidden');
     resultsContainer.innerHTML = '<div class="violations-box"><div class="violation-item">لم يتم التعرف على أي تقرير إشراف في النص المدخل.</div></div>';
     document.getElementById('violatorsContainer').innerHTML = '<p class="muted">لم يتم العثور على تقارير صالحة للتحليل.</p>';
@@ -2015,10 +2123,11 @@ function runAnalysis() {
   analyzedItemsCache = [];
 
   function recordSupervisorViolation(rep) {
-    const k = normKey(rep.supId || rep.supName);
+    const k = getSupervisorKey(rep);
     if (!k) return;
     if (!violatorMap.has(k)) {
       violatorMap.set(k, {
+        key: k,
         name: cleanDisplay(rep.supName) || 'مشرف غير معروف',
         id: cleanDisplay(rep.supId),
         reports: new Set()
@@ -2089,6 +2198,7 @@ function runAnalysis() {
     analyzedItemsCache.push({ rep, errors, hasError, copySummary, dupSet });
   }
 
+  violatorMapCache = violatorMap;
   renderFilteredResults();
   renderViolatorsByCount(violatorMap);
 
@@ -2105,6 +2215,11 @@ function runAnalysis() {
 document.getElementById('analyzeBtn').addEventListener('click', runAnalysis);
 document.getElementById('clearAllBtn').addEventListener('click', () => {
   analyzedItemsCache = [];
+  violatorMapCache = new Map();
+  selectedSupervisorKeys.clear();
+  filterOnlySelectedReports = false;
+  activeViolatorCountTab = null;
+  syncSelectionUI();
   reportSearchInputEl.value = '';
   searchBarSectionEl.classList.add('hidden');
   document.getElementById('reportsInput').value = '';
@@ -2116,6 +2231,7 @@ document.getElementById('clearAllBtn').addEventListener('click', () => {
 });
 
 syncLogos();
+syncSelectionUI();
 showLoginScreen();
 </script>
 </body>
