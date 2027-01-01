@@ -26,6 +26,8 @@
     --danger-box-bg: #050706;
     --danger-item-bg: rgba(220, 38, 38, 0.16);
     --danger-item-border: #ef4444;
+    --warn-item-bg: rgba(245, 158, 11, 0.14);
+    --warn-item-border: #f59e0b;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -98,59 +100,21 @@
     animation: splashFloat 2.2s ease-in-out infinite;
   }
 
-  .splash-emblem-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .splash-emblem-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   @keyframes splashFloat {
     0%, 100% { transform: translateY(0px) scale(1); }
     50% { transform: translateY(-6px) scale(1.03); }
   }
 
-  .splash-title {
-    font-size: 2.05rem;
-    font-weight: 900;
-    color: var(--accent-cream);
-    margin: 0 0 10px;
-    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
-  }
+  .splash-title { font-size: 2.05rem; font-weight: 900; color: var(--accent-cream); margin: 0 0 10px; }
+  .splash-divider { width: 170px; height: 2px; margin: 6px auto 12px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent); }
+  .splash-sub { color: #c7d1ca; font-size: 0.96rem; font-weight: 600; margin: 0 0 14px; }
+  .splash-hint { color: #77857c; font-size: 0.8rem; margin-top: 4px; }
 
-  .splash-divider {
-    width: 170px;
-    height: 2px;
-    margin: 6px auto 12px;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent);
-  }
+  .container { max-width: 1360px; margin: 0 auto; padding: 24px 20px 76px; }
 
-  .splash-sub {
-    color: #c7d1ca;
-    font-size: 0.96rem;
-    font-weight: 600;
-    margin: 0 0 14px;
-  }
-
-  .splash-hint {
-    color: #77857c;
-    font-size: 0.8rem;
-    margin-top: 4px;
-  }
-
-  .container {
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 24px 20px 76px;
-  }
-
-  .login-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 16px;
-  }
+  .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
 
   .login-card {
     width: 100%;
@@ -163,41 +127,14 @@
     box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72);
   }
 
-  .login-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .login-heading-block {
-    width: 100%;
-    text-align: right;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .login-heading-title {
-    margin: 0 0 4px;
-    font-size: 1.55rem;
-    font-weight: 900;
-    color: #ffffff;
-  }
-
-  .login-heading-sub {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-  }
+  .login-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 22px; }
+  .login-heading-block { width: 100%; text-align: right; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .login-heading-title { margin: 0 0 4px; font-size: 1.55rem; font-weight: 900; color: #ffffff; }
+  .login-heading-sub { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
 
   .field-group { margin-bottom: 14px; }
 
-  input[type="text"],
-  input[type="password"],
-  input[type="search"] {
+  input[type="text"], input[type="password"], input[type="search"] {
     width: 100%;
     background: var(--bg-input);
     color: var(--text-primary);
@@ -214,27 +151,8 @@
     box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
   }
 
-  .error-note {
-    background: var(--danger-item-bg);
-    border: 1.5px solid var(--danger-item-border);
-    color: #fecaca;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-
-  .info-note {
-    background: rgba(46, 125, 50, 0.18);
-    border: 1px solid rgba(76, 175, 80, 0.45);
-    color: #bbf7d0;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
+  .error-note { background: var(--danger-item-bg); border: 1.5px solid var(--danger-item-border); color: #fecaca; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; font-weight: 600; margin-bottom: 14px; }
+  .info-note { background: rgba(46, 125, 50, 0.18); border: 1px solid rgba(76, 175, 80, 0.45); color: #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; font-weight: 600; margin-bottom: 14px; }
 
   .topbar {
     display: flex;
@@ -268,12 +186,7 @@
     justify-content: center;
   }
 
-  .logo-emblem {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .logo-emblem { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .brand-tag {
     display: inline-block;
@@ -332,52 +245,21 @@
     background: linear-gradient(180deg, #45a64a 0%, #2c7531 100%);
     border-color: var(--accent-gold);
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   }
 
-  button.secondary {
-    background: var(--bg-elevated);
-    color: var(--accent-cream);
-    border: 1px solid var(--border-subtle);
-  }
+  button.secondary { background: var(--bg-elevated); color: var(--accent-cream); border: 1px solid var(--border-subtle); }
+  button.secondary:hover:not(:disabled) { background: #1d2821; border-color: var(--border-strong); }
 
-  button.secondary:hover:not(:disabled) {
-    background: #1d2821;
-    border-color: var(--border-strong);
-  }
-
-  button.maroon-btn {
+  button.maroon-btn, button.danger-btn {
     background: linear-gradient(180deg, #b81d2d 0%, #780f1a 100%);
     color: #fff5f6;
     border: 1px solid #f46a78;
-    box-shadow: 0 4px 14px rgba(184, 29, 45, 0.28);
-  }
-
-  button.maroon-btn:hover:not(:disabled) {
-    background: linear-gradient(180deg, #cf2335 0%, #8e1320 100%);
-    border-color: #ff9aa4;
-    box-shadow: 0 6px 18px rgba(207, 35, 53, 0.42);
-  }
-
-  button.danger-btn {
-    background: linear-gradient(180deg, #b81d2d 0%, #780f1a 100%);
-    color: #fff5f6;
-    border: 1px solid #f46a78;
-  }
-
-  button.danger-btn:hover:not(:disabled) {
-    background: linear-gradient(180deg, #cf2335 0%, #8e1320 100%);
-    border-color: #ff9aa4;
   }
 
   button.success {
     background: linear-gradient(180deg, #c29a27 0%, #8e6e14 100%);
     color: #090c0a;
     border: 1px solid #e6c55a;
-  }
-
-  button.success:hover:not(:disabled) {
-    background: linear-gradient(180deg, #d6ad33 0%, #a37f19 100%);
   }
 
   button.login-submit-green {
@@ -389,17 +271,46 @@
     font-size: 0.98rem;
   }
 
-  button.login-submit-green:hover:not(:disabled) {
-    background: linear-gradient(180deg, #4fb252 0%, #358a38 100%);
-    border-color: rgba(187, 247, 208, 0.6);
-  }
-
   button.mini-copy { padding: 6px 13px; font-size: 0.8rem; border-radius: 9px; }
 
   .filter-toggle-btn.active {
     background: linear-gradient(180deg, #c29a27 0%, #8e6e14 100%);
     color: #090c0a;
     border-color: #f3d778;
+  }
+
+  .status-filter-group {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .status-filter-btn {
+    padding: 6px 13px;
+    font-size: 0.82rem;
+    border-radius: 9px;
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .status-filter-btn.active[data-status="all"] {
+    background: linear-gradient(180deg, #388e3c 0%, #235d27 100%);
+    color: #ffffff;
+    border-color: var(--accent-gold);
+  }
+
+  .status-filter-btn.active[data-status="violators"] {
+    background: linear-gradient(180deg, #b81d2d 0%, #780f1a 100%);
+    color: #fff5f6;
+    border-color: #f46a78;
+  }
+
+  .status-filter-btn.active[data-status="clean"] {
+    background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
+    color: #dcfce7;
+    border-color: #86efac;
   }
 
   .select-supervisor-label {
@@ -415,39 +326,12 @@
     font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
-    user-select: none;
   }
 
-  .select-supervisor-label input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--accent-gold);
-    cursor: pointer;
-    margin: 0;
-  }
+  .select-supervisor-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent-gold); cursor: pointer; margin: 0; }
 
-  .tab-btn {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid transparent;
-    padding: 9px 16px;
-    border-radius: 11px;
-  }
-
-  .tab-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--accent-cream);
-    border-color: var(--border-subtle);
-    transform: none;
-    box-shadow: none;
-  }
-
-  .tab-btn.active {
-    background: linear-gradient(180deg, #388e3c 0%, #235d27 100%);
-    color: #ffffff;
-    border-color: var(--accent-gold);
-    box-shadow: 0 4px 14px rgba(46, 125, 50, 0.3);
-  }
+  .tab-btn { background: transparent; color: var(--text-secondary); border: 1px solid transparent; padding: 9px 16px; border-radius: 11px; }
+  .tab-btn.active { background: linear-gradient(180deg, #388e3c 0%, #235d27 100%); color: #ffffff; border-color: var(--accent-gold); }
 
   .card {
     background: linear-gradient(180deg, #121914 0%, var(--bg-surface) 100%);
@@ -455,27 +339,10 @@
     border-radius: 18px;
     padding: 22px 24px;
     margin-bottom: 18px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   }
 
-  h3 {
-    margin: 0 0 16px;
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: var(--accent-cream);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  h3::before {
-    content: "";
-    width: 4px;
-    height: 19px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, var(--accent-gold), var(--accent-green-bright));
-    display: inline-block;
-  }
+  h3 { margin: 0 0 16px; font-size: 1.12rem; font-weight: 800; color: var(--accent-cream); display: flex; align-items: center; gap: 9px; }
+  h3::before { content: ""; width: 4px; height: 19px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-gold), var(--accent-green-bright)); display: inline-block; }
 
   label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.89rem; color: var(--silver-bright); }
 
@@ -493,42 +360,10 @@
     font-size: 0.94rem;
   }
 
-  textarea::placeholder,
-  input::placeholder {
-    color: rgba(170, 183, 174, 0.34);
-  }
+  .input-actions-row { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 
-  textarea:focus {
-    outline: none;
-    border-color: var(--accent-gold);
-    background: #0d130f;
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
-  }
-
-  .input-actions-row {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 14px;
-  }
-
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-    gap: 14px;
-    margin-bottom: 16px;
-  }
-
-  .kpi-box {
-    background: linear-gradient(180deg, #162019 0%, #0a0e0b 100%);
-    border: 1px solid var(--border-subtle);
-    border-bottom: 2.5px solid rgba(212, 175, 55, 0.5);
-    border-radius: 15px;
-    padding: 15px 18px;
-  }
-
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .kpi-box { background: linear-gradient(180deg, #162019 0%, #0a0e0b 100%); border: 1px solid var(--border-subtle); border-bottom: 2.5px solid rgba(212, 175, 55, 0.5); border-radius: 15px; padding: 15px 18px; }
   .kpi-label { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 4px; }
   .kpi-value { font-family: "Cairo", sans-serif; font-size: 1.45rem; font-weight: 900; color: var(--accent-cream); }
 
@@ -545,453 +380,77 @@
     gap: 12px;
   }
 
-  .search-input-wrap {
-    flex: 1 1 320px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .search-input-wrap { flex: 1 1 300px; display: flex; align-items: center; gap: 10px; }
+  .search-meta-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  .search-meta-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .report-card {
-    background: linear-gradient(180deg, #131c16 0%, #0a0e0b 100%);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    padding: 20px 22px;
-    margin-bottom: 16px;
-  }
-
+  .report-card { background: linear-gradient(180deg, #131c16 0%, #0a0e0b 100%); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
   .report-card.has-error { border-right: 4px solid #ef4444; }
   .report-card.is-clean { border-right: 4px solid var(--accent-green-bright); }
   .report-card.is-selected { box-shadow: 0 0 0 1.5px rgba(212, 175, 55, 0.55), 0 14px 32px rgba(0, 0, 0, 0.55); }
 
-  .report-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid #222e26;
-  }
-
-  .report-title {
-    font-family: "Cairo", sans-serif;
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: var(--accent-gold);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
+  .report-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #222e26; }
+  .report-title { font-family: "Cairo", sans-serif; font-size: 1.12rem; font-weight: 800; color: var(--accent-gold); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.84rem; }
+  .meta-pill { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--silver-bright); padding: 4px 11px; border-radius: 999px; }
+  .id-pill { font-family: "IBM Plex Sans Arabic", monospace; background: #070a08; border: 1px solid rgba(212, 175, 55, 0.45); color: var(--accent-gold); padding: 3px 11px; border-radius: 999px; font-size: 0.84rem; }
 
-  .meta-pill {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    color: var(--silver-bright);
-    padding: 4px 11px;
-    border-radius: 999px;
-  }
-
-  .id-pill {
-    font-family: "IBM Plex Sans Arabic", monospace;
-    background: #070a08;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    color: var(--accent-gold);
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-  }
-
-  .violations-box {
-    background: var(--danger-box-bg);
-    border: 1px solid #272d29;
-    border-radius: 13px;
-    padding: 15px 17px;
-    margin-bottom: 16px;
-  }
-
-  .violations-title {
-    color: #f87171;
-    font-family: "Cairo", sans-serif;
-    font-weight: 800;
-    font-size: 0.98rem;
-    margin-bottom: 10px;
-  }
-
-  .violation-item {
-    background: var(--danger-item-bg);
-    border: 1.5px solid var(--danger-item-border);
-    border-radius: 10px;
-    color: #fecaca;
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 9px 13px;
-    margin-bottom: 8px;
-  }
-
+  .violations-box { background: var(--danger-box-bg); border: 1px solid #272d29; border-radius: 13px; padding: 15px 17px; margin-bottom: 16px; }
+  .violations-title { color: #f87171; font-family: "Cairo", sans-serif; font-weight: 800; font-size: 0.98rem; margin-bottom: 10px; }
+  .violation-item { background: var(--danger-item-bg); border: 1.5px solid var(--danger-item-border); border-radius: 10px; color: #fecaca; font-size: 0.9rem; font-weight: 600; padding: 9px 13px; margin-bottom: 8px; }
   .violation-item:last-child { margin-bottom: 0; }
 
-  .clean-banner {
-    background: rgba(46, 125, 50, 0.16);
-    border: 1px solid rgba(76, 175, 80, 0.45);
-    color: #a5f3a8;
-    padding: 11px 16px;
-    border-radius: 11px;
-    font-size: 0.89rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-  }
+  .warnings-box { background: #090c0a; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 13px; padding: 12px 16px; margin-bottom: 14px; }
+  .warnings-title { color: #fbbf24; font-family: "Cairo", sans-serif; font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
+  .warning-item { background: var(--warn-item-bg); border: 1px solid var(--warn-item-border); border-radius: 9px; color: #fde68a; font-size: 0.86rem; padding: 7px 12px; margin-bottom: 6px; }
+  .warning-item:last-child { margin-bottom: 0; }
 
-  .members-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
-  }
+  .clean-banner { background: rgba(46, 125, 50, 0.16); border: 1px solid rgba(76, 175, 80, 0.45); color: #a5f3a8; padding: 11px 16px; border-radius: 11px; font-size: 0.89rem; font-weight: 700; margin-bottom: 14px; }
 
-  .member-card {
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 13px;
-    padding: 13px 15px;
-  }
-
-  .member-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px dashed #222e26;
-  }
-
+  .members-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .member-card { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 13px; padding: 13px 15px; }
+  .member-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed #222e26; }
   .member-name { font-weight: 700; color: var(--accent-cream); font-size: 0.95rem; }
   .member-sub { font-size: 0.78rem; color: var(--text-secondary); }
 
   .pos-list { list-style: none; margin: 0; padding: 0; font-size: 0.86rem; }
-  .pos-list li {
-    padding: 6px 10px;
-    border-radius: 8px;
-    margin-bottom: 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid transparent;
-    color: var(--silver-bright);
-  }
+  .pos-list li { padding: 6px 10px; border-radius: 8px; margin-bottom: 6px; background: rgba(255, 255, 255, 0.02); border: 1px solid transparent; color: var(--silver-bright); }
   .pos-list li:last-child { margin-bottom: 0; }
+  .pos-list li.dup-box { background: var(--danger-item-bg); border: 1.5px solid var(--danger-item-border); color: #fecaca; font-weight: 600; }
+  .pos-list li.neg-box { background: var(--warn-item-bg); border: 1px solid var(--warn-item-border); color: #fde68a; }
 
-  .pos-list li.dup-box {
-    background: var(--danger-item-bg);
-    border: 1.5px solid var(--danger-item-border);
-    color: #fecaca;
-    font-weight: 600;
-  }
+  .violator-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .subtab-btn { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 7px 14px; font-size: 0.88rem; font-weight: 800; }
+  .subtab-btn.active { background: linear-gradient(180deg, #c29a27 0%, #8e6e14 100%); color: #0b0e0c; border-color: #e6c55a; }
 
-  .violator-subtabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
+  .violator-bucket-card { background: #090c0a; border: 1px solid #222b25; border-right: 4px solid #ef4444; border-radius: 16px; padding: 18px 20px; }
+  .violator-bucket-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .violator-bucket-heading { font-family: "Cairo", sans-serif; font-size: 1.05rem; font-weight: 800; color: #f59e0b; }
+  .violator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+  .violator-tile { background: #111512; border: 1px solid #222924; border-radius: 12px; padding: 14px 15px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .violator-id-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex-shrink: 0; }
+  .violator-id-chip { font-family: "IBM Plex Sans Arabic", monospace; background: #231f10; border: 1px solid rgba(212, 175, 55, 0.35); color: #e5c158; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+  .violator-copy-btn { background: #1e2320; color: #e6ece8; border: 1px solid #353e38; border-radius: 7px; padding: 5px 12px; font-size: 0.8rem; font-weight: 700; }
+  .violator-info-col { text-align: right; flex: 1; min-width: 0; }
+  .violator-person-name { font-family: "Cairo", sans-serif; font-weight: 800; color: #f3f5f4; font-size: 0.95rem; line-height: 1.35; }
+  .violator-sub-label { font-size: 0.78rem; color: #9aa69e; margin-top: 6px; }
+  .violator-report-tag { font-family: "IBM Plex Sans Arabic", monospace; font-size: 0.84rem; font-weight: 700; color: #f87171; margin-top: 2px; }
 
-  .subtab-btn {
-    background: var(--bg-elevated);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    padding: 7px 14px;
-    font-size: 0.88rem;
-    font-weight: 800;
-  }
-
-  .subtab-btn:hover:not(:disabled) {
-    color: var(--accent-cream);
-    border-color: var(--accent-gold);
-  }
-
-  .subtab-btn.active {
-    background: linear-gradient(180deg, #c29a27 0%, #8e6e14 100%);
-    color: #0b0e0c;
-    border-color: #e6c55a;
-  }
-
-  .violator-bucket-card {
-    background: #090c0a;
-    border: 1px solid #222b25;
-    border-right: 4px solid #ef4444;
-    border-radius: 16px;
-    padding: 18px 20px;
-  }
-
-  .violator-bucket-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .violator-bucket-heading {
-    font-family: "Cairo", sans-serif;
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #f59e0b;
-  }
-
-  .violator-bucket-heading span {
-    color: var(--text-secondary);
-    font-weight: 600;
-    font-size: 0.92rem;
-  }
-
-  .violator-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-    gap: 12px;
-  }
-
-  .violator-tile {
-    background: #111512;
-    border: 1px solid #222924;
-    border-radius: 12px;
-    padding: 14px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .violator-id-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .violator-id-chip {
-    font-family: "IBM Plex Sans Arabic", monospace;
-    background: #231f10;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    color: #e5c158;
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    user-select: all;
-  }
-
-  .violator-copy-btn {
-    background: #1e2320;
-    color: #e6ece8;
-    border: 1px solid #353e38;
-    border-radius: 7px;
-    padding: 5px 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
-  .violator-copy-btn:hover:not(:disabled) {
-    background: #28302b;
-    border-color: var(--accent-gold);
-  }
-
-  .violator-info-col {
-    text-align: right;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .violator-person-name {
-    font-family: "Cairo", sans-serif;
-    font-weight: 800;
-    color: #f3f5f4;
-    font-size: 0.95rem;
-    line-height: 1.35;
-    word-break: break-word;
-  }
-
-  .violator-sub-label {
-    font-size: 0.78rem;
-    color: #9aa69e;
-    margin-top: 6px;
-  }
-
-  .violator-report-tag {
-    font-family: "IBM Plex Sans Arabic", monospace;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #f87171;
-    margin-top: 2px;
-  }
-
-  .rules-grid, .settings-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 16px;
-  }
-
-  .rule-box, .setting-box {
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 18px;
-  }
-
-  .rule-box h4, .setting-box h4 {
-    margin: 0 0 10px;
-    color: var(--accent-gold);
-    font-family: "Cairo", sans-serif;
-    font-size: 1.02rem;
-  }
-
-  .rule-box ul {
-    margin: 0;
-    padding-right: 18px;
-    color: var(--silver-bright);
-    font-size: 0.9rem;
-  }
-
+  .rules-grid, .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .rule-box, .setting-box { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px; }
+  .rule-box h4, .setting-box h4 { margin: 0 0 10px; color: var(--accent-gold); font-family: "Cairo", sans-serif; font-size: 1.02rem; }
+  .rule-box ul { margin: 0; padding-right: 18px; color: var(--silver-bright); font-size: 0.9rem; }
   .rule-box li { margin-bottom: 6px; }
 
-  .switch-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-  }
+  .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
 
   .hidden { display: none !important; }
 
-  /* ===== 1. إشعارات منبثقة أنيقة (Toast Notifications) ===== */
-  .toast-container {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10000;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    pointer-events: none;
-    align-items: center;
-  }
-
-  .toast-item {
-    pointer-events: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    min-width: 240px;
-    max-width: min(92vw, 460px);
-    border-radius: 14px;
-    background: linear-gradient(180deg, rgba(20, 29, 23, 0.96) 0%, rgba(10, 14, 11, 0.98) 100%);
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.72),
-      0 0 22px rgba(212, 175, 55, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    color: var(--accent-cream);
-    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
-    font-size: 0.92rem;
-    font-weight: 700;
-    backdrop-filter: blur(12px);
-    position: relative;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(18px) scale(0.96);
-    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
+  .toast-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; align-items: center; }
+  .toast-item { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px; background: linear-gradient(180deg, rgba(20, 29, 23, 0.96) 0%, rgba(10, 14, 11, 0.98) 100%); border: 1px solid rgba(212, 175, 55, 0.55); color: var(--accent-cream); font-family: "Cairo", sans-serif; font-size: 0.92rem; font-weight: 700; opacity: 0; transform: translateY(18px) scale(0.96); transition: opacity 0.35s ease, transform 0.35s ease; }
   .toast-item.show { opacity: 1; transform: translateY(0) scale(1); }
   .toast-item.hide { opacity: 0; transform: translateY(12px) scale(0.96); }
-
-  .toast-item::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent-gold);
-    box-shadow: 0 0 12px var(--accent-gold);
-    flex-shrink: 0;
-  }
-
-  .toast-item.toast-error {
-    border-color: rgba(255, 110, 110, 0.55);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 110, 110, 0.15);
-  }
-  .toast-item.toast-error::before { background: #ff8a8a; box-shadow: 0 0 12px #ff8a8a; }
+  .toast-item.toast-error { border-color: rgba(255, 110, 110, 0.55); }
   .toast-item.toast-success { border-color: rgba(76, 175, 80, 0.6); }
-  .toast-item.toast-success::before { background: var(--accent-green-bright); box-shadow: 0 0 12px var(--accent-green-bright); }
-
-  .toast-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 25%, rgba(212, 175, 55, 0.16) 50%, transparent 75%);
-    transform: translateX(120%);
-    animation: toastShimmer 1.6s ease 0.15s forwards;
-    pointer-events: none;
-  }
-
-  @keyframes toastShimmer { to { transform: translateX(-120%); } }
-
-  /* ===== 2. تأثير بريق وتوهج ذكي للبطاقات (Spotlight Hover) ===== */
-  .kpi-box,
-  .report-card,
-  .violator-tile,
-  .member-card {
-    position: relative;
-    overflow: hidden;
-    --spot-x: 50%;
-    --spot-y: 50%;
-  }
-
-  .kpi-box::after,
-  .report-card::after,
-  .violator-tile::after,
-  .member-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.28s ease;
-    background: radial-gradient(
-      280px circle at var(--spot-x) var(--spot-y),
-      rgba(212, 175, 55, 0.13),
-      rgba(76, 175, 80, 0.07) 42%,
-      transparent 72%
-    );
-  }
-
-  .kpi-box:hover::after,
-  .report-card:hover::after,
-  .violator-tile:hover::after,
-  .member-card:hover::after { opacity: 1; }
-
-  .kpi-box > *,
-  .report-card > *,
-  .violator-tile > *,
-  .member-card > * { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -1045,7 +504,7 @@
           <span class="role-pill" id="activeUserBadge">المشرف</span>
         </div>
         <h2 class="brand-title" style="margin:0;">مدقق تقارير الإشراف والمخالفات</h2>
-        <span class="muted">استخراج المشرف والتوزيعة والتقييم • كشف التكرار والنجوم • عرض المخالفات بخلفية سوداء ومربعات حمراء</span>
+        <span class="muted">استخراج المشرف والتوزيعة والتقييم • فلترة ذكية لـ OrcaBot • تصفية المخالفين والكويسين</span>
       </div>
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -1067,7 +526,7 @@
     <div class="card">
       <h3>إدخال تقارير الإشراف</h3>
       <label for="reportsInput">الصق هنا تقرير إشراف واحد أو مجموعة تقارير طويلة من الديسكورد</label>
-      <textarea id="reportsInput" placeholder="🛡️ تقرير إشراف · #24383&#10;المشرف @[F-031] احمد بن سالم 1393302215015399458&#10;🏷️ 7 2 · ⏱️ 70 دقيقة&#10;التقييم العام ★★★★★ 5/5..."></textarea>
+      <textarea id="reportsInput" placeholder="OrcaBot APP — 4:32 PM&#10;🛡️ تقرير إشراف · #25005..."></textarea>
       <div class="input-actions-row">
         <button id="analyzeBtn" class="success" type="button">فحص واستخراج التقارير</button>
         <button id="clearAllBtn" class="maroon-btn" type="button">مسح الكل</button>
@@ -1080,11 +539,11 @@
         <div class="kpi-value" id="kpiReports">0</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">تقارير سليمة</div>
+        <div class="kpi-label">تقارير سليمة (الكويسين)</div>
         <div class="kpi-value" id="kpiClean" style="color:#86efac;">0</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">تقارير بها مخالفات</div>
+        <div class="kpi-label">تقارير بها مخالفات (المخالفين)</div>
         <div class="kpi-value" id="kpiErrors" style="color:#fca5a5;">0</div>
       </div>
       <div class="kpi-box">
@@ -1098,10 +557,17 @@
         <input
           type="search"
           id="reportSearchInput"
-          placeholder="ابحث برقم التقرير (مثلاً 24383) أو Copy ID أو الاسم أو الكود..."
+          placeholder="ابحث برقم التقرير (مثلاً 25005) أو ID أو الاسم أو الكود..."
           autocomplete="off"
         />
       </div>
+
+      <div class="status-filter-group" id="statusFilterGroup">
+        <button type="button" class="status-filter-btn active" data-status="all" id="filterAllBtn">الكل (0)</button>
+        <button type="button" class="status-filter-btn" data-status="violators" id="filterViolatorsBtn">المخالفين (0)</button>
+        <button type="button" class="status-filter-btn" data-status="clean" id="filterCleanBtn">الكويسين (0)</button>
+      </div>
+
       <div class="search-meta-wrap">
         <span class="meta-pill" id="selectedCountBadge">المحددين: 0</span>
         <button type="button" id="filterSelectedReportsBtn" class="secondary mini-copy filter-toggle-btn">تصفية المحددين</button>
@@ -1131,24 +597,21 @@
           <h4>الحد الأقصى والنجوم</h4>
           <ul>
             <li>الحد الأقصى لتقييم كل عسكري <strong>5 إيجابيات</strong> و<strong>5 نجوم ⭐⭐⭐⭐⭐</strong>.</li>
-            <li>يُحتسب التقييم النهائي بعدد الإيجابيات المسجلة فقط بواقع <strong>نجمة واحدة ⭐ مقابل كل إيجابية</strong>.</li>
-            <li>يجب أن تكون كل إيجابية مبنية على ملاحظة فعلية وموقف واضح مع ذكر سبب واضح ومختصر وختمها بعلامة <strong>⭐</strong>.</li>
-            <li>يجب تطابق عدد الإيجابيات مع التقييم المسجل للعسكري (باستثناء حالات عدم التقييم بسبب الرتبة أو الوقت أو عدم إكمال المدة أو التقييم المسبق).</li>
+            <li>يُحتسب التقييم النهائي بعدد الإيجابيات ذات النجمة ⭐ فقط.</li>
+            <li>الملاحظات السلبية (مثل 🛑) تُعرض كتنبيه ولا تُحسب ضمن الإيجابيات.</li>
           </ul>
         </div>
         <div class="rule-box">
           <h4>منع التكرار والدقة</h4>
           <ul>
-            <li>يمنع تكرار نفس الإيجابية أو نفس السبب لأكثر من عسكري في نفس التقرير.</li>
-            <li>يمنع تكرار نفس الإيجابية مرتين عند نفس العسكري، ويجب أن يكون تقييم كل عسكري مستقلاً ومختلفاً.</li>
-            <li>يمنع كتابة إيجابيات عامة أو مكررة دون سبب واضح، وتتم مراجعة التقارير يومياً وقد تُرفض أو تُحذف المخالفة منها.</li>
+            <li>يمنع تكرار نفس الإيجابية عند نفس العسكري أو بين أكثر من عسكري في نفس التقرير.</li>
+            <li>يتم رصد تكرار أرقام التقارير في الدفعة المنسوخة.</li>
           </ul>
         </div>
         <div class="rule-box">
-          <h4>الرتب المساوية أو الأعلى والاستثناءات</h4>
+          <h4>الاستثناءات المعتمدة</h4>
           <ul>
-            <li>في حال وجود عسكري بنفس رتبة ضابط الإشراف أو أعلى منها يُوضع <strong>⭐⭐⭐ (3/5)</strong> مع توضيح عدم إمكانية التقييم، ويُمنع تقييمه بشكل مباشر لأن تقييمه يعرّض التقرير للحذف.</li>
-            <li>عبارات مثل <strong>لا يمكن التقييم بسبب الوقت</strong> و<strong>لم يكمل المدة</strong> و<strong>تم تقييمه</strong> لا تُحسب كمخالفة نجوم.</li>
+            <li>عبارات مثل: لم يكمل المدة، عدم إكمال المدة، لا يمكن التقييم بسبب الرتبة/الوقت، لا أستطيع، تعذر التقييم، تُستثنى من مخالفة النجوم.</li>
           </ul>
         </div>
       </div>
@@ -1159,10 +622,8 @@
     <div class="card">
       <h3>الإعدادات والصلاحيات</h3>
       <div class="settings-grid">
-
         <div class="setting-box">
           <h4>تغيير اللوقو</h4>
-          <p class="muted" style="margin-top:0;">اختر صورة الشعار من جهازك ليتم عرضها في الدخولية وصفحة الدخول والهيدر.</p>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
             <div class="logo-frame" style="width:68px; height:68px;">
               <img id="settingsLogoPreview" src="/logo.jpg?v=1" alt="معاينة اللوقو" class="logo-emblem" />
@@ -1178,7 +639,6 @@
 
         <div class="setting-box">
           <h4>كلمات المرور</h4>
-          <p class="muted" style="margin-top:0;">حدّث كلمة مرور المشرف وكلمة مرور الموظف.</p>
           <div class="field-group">
             <label for="newAdminPassInput">كلمة مرور المشرف الجديدة</label>
             <input type="password" id="newAdminPassInput" placeholder="الافتراضية: SupNajd@2026" />
@@ -1192,8 +652,6 @@
 
         <div class="setting-box">
           <h4>صلاحية دخول الموظف</h4>
-          <p class="muted" style="margin-top:0;">تحكم في السماح بالدخول عبر كلمة مرور الموظف.</p>
-
           <div class="switch-row">
             <div>
               <div style="font-weight:700; color:var(--accent-cream); font-size:0.9rem;">دخول الموظف بكلمة المرور</div>
@@ -1202,7 +660,6 @@
             <button id="toggleEmployeeAccessBtn" class="success mini-copy" type="button">مفعل</button>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -1218,7 +675,7 @@ const STORAGE_KEYS = {
 
 function normKey(v) {
   return String(v || '')
-    .replace(/[\u200e\u200f\u200b\u200c\u200d\uFEFF]/g, ' ')
+    .replace(/[\u200e\u200f\u200b\u200c\u200d\uFEFF\u2800\u2060]/g, ' ')
     .replace(/[أإآ]/g, 'ا')
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
@@ -1227,19 +684,11 @@ function normKey(v) {
     .replace(/\s+/g, ' ');
 }
 
-function getAdminPass() {
-  return localStorage.getItem(STORAGE_KEYS.adminPass) || 'SupNajd@2026';
-}
-
-function getEmployeePass() {
-  return localStorage.getItem(STORAGE_KEYS.employeePass) || localStorage.getItem('audit_member_pass_v1') || 'EmpNajd@2026';
-}
-
+function getAdminPass() { return localStorage.getItem(STORAGE_KEYS.adminPass) || 'SupNajd@2026'; }
+function getEmployeePass() { return localStorage.getItem(STORAGE_KEYS.employeePass) || 'EmpNajd@2026'; }
 function isEmployeeAccessEnabled() {
   const val = localStorage.getItem(STORAGE_KEYS.employeeAccess);
-  if (val !== null) return val === 'true';
-  const legacy = localStorage.getItem('audit_public_access_v1');
-  return legacy === null ? true : legacy === 'true';
+  return val === null ? true : val === 'true';
 }
 
 const splashScreenEl = document.getElementById('splashScreen');
@@ -1258,28 +707,28 @@ const clearSearchBtnEl = document.getElementById('clearSearchBtn');
 const selectedCountBadgeEl = document.getElementById('selectedCountBadge');
 const filterSelectedReportsBtnEl = document.getElementById('filterSelectedReportsBtn');
 const clearSelectedReportsBtnEl = document.getElementById('clearSelectedReportsBtn');
+const filterAllBtnEl = document.getElementById('filterAllBtn');
+const filterViolatorsBtnEl = document.getElementById('filterViolatorsBtn');
+const filterCleanBtnEl = document.getElementById('filterCleanBtn');
 
 let splashTimer = null;
 let splashFinishTimer = null;
-let activeViolatorCountTab = null; // 'SELECTED' or number
+let activeViolatorCountTab = null;
 let analyzedItemsCache = [];
 let violatorMapCache = new Map();
 let selectedSupervisorKeys = new Set();
 let filterOnlySelectedReports = false;
+let statusFilterMode = 'all'; // 'all' | 'violators' | 'clean'
 let currentRole = 'owner';
 
-/* ===== 1. دالة الإشعارات العائمة (Toast) ===== */
 function showToast(msg, type = 'gold', duration = 2400) {
   const container = document.getElementById('toastContainer');
   if (!container || !msg) return;
-
   const toast = document.createElement('div');
   toast.className = `toast-item ${type === 'error' ? 'toast-error' : type === 'success' ? 'toast-success' : ''}`;
   toast.textContent = msg;
   container.appendChild(toast);
-
   requestAnimationFrame(() => toast.classList.add('show'));
-
   setTimeout(() => {
     toast.classList.remove('show');
     toast.classList.add('hide');
@@ -1287,47 +736,38 @@ function showToast(msg, type = 'gold', duration = 2400) {
   }, duration);
 }
 
-/* ===== 2. تتبع الماوس لتوهج البطاقات (Spotlight Hover) ===== */
-document.addEventListener('pointermove', (e) => {
-  const card = e.target.closest('.kpi-box, .report-card, .violator-tile, .member-card');
-  if (!card) return;
-  const rect = card.getBoundingClientRect();
-  card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-  card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-});
-
-/* ===== 3. العدّاد الرقمي المتحرك للإحصائيات ===== */
-function animateCounter(el, targetValue, duration = 680) {
+function animateCounter(el, targetValue, duration = 650) {
   if (!el) return;
   const end = Number(targetValue || 0);
   const startTime = performance.now();
-
   const step = (now) => {
     const progress = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = String(Math.round(end * eased));
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    } else {
-      el.textContent = String(end);
-    }
+    el.textContent = String(Math.round(end * (1 - Math.pow(1 - progress, 3))));
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = String(end);
   };
-
   requestAnimationFrame(step);
 }
 
-function getSupervisorKey(rep) {
-  return normKey(rep.supId || rep.supName);
-}
+function getSupervisorKey(rep) { return normKey(rep.supId || rep.supName); }
+function isOwner() { return currentRole === 'owner'; }
 
 function syncSelectionUI() {
   selectedCountBadgeEl.textContent = `المحددين: ${selectedSupervisorKeys.size}`;
   filterSelectedReportsBtnEl.classList.toggle('active', filterOnlySelectedReports);
   filterSelectedReportsBtnEl.textContent = filterOnlySelectedReports ? 'عرض الكل' : 'تصفية المحددين';
-}
 
-function isOwner() {
-  return currentRole === 'owner';
+  const total = analyzedItemsCache.length;
+  const violators = analyzedItemsCache.filter((x) => x.hasError).length;
+  const clean = total - violators;
+
+  filterAllBtnEl.textContent = `الكل (${total})`;
+  filterViolatorsBtnEl.textContent = `المخالفين (${violators})`;
+  filterCleanBtnEl.textContent = `الكويسين (${clean})`;
+
+  document.querySelectorAll('.status-filter-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.status === statusFilterMode);
+  });
 }
 
 function switchToTab(tabId) {
@@ -1335,26 +775,16 @@ function switchToTab(tabId) {
     showToast('صلاحية الإعدادات متاحة للمشرف فقط', 'error');
     tabId = 'auditTab';
   }
-  document.querySelectorAll('.tab-btn').forEach((b) => {
-    b.classList.toggle('active', b.dataset.tab === tabId);
-  });
-  document.querySelectorAll('.tab-content').forEach((sec) => {
-    sec.classList.toggle('hidden', sec.id !== tabId);
-  });
-  if (tabId === 'settingsTab' && isOwner()) {
-    renderAccessSettings();
-  }
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-content').forEach((sec) => sec.classList.toggle('hidden', sec.id !== tabId));
+  if (tabId === 'settingsTab' && isOwner()) renderAccessSettings();
 }
 
 function applyRolePermissions() {
   const ownerMode = isOwner();
   document.getElementById('activeUserBadge').textContent = ownerMode ? 'المشرف' : 'الموظف';
-  if (settingsTabBtnEl) {
-    settingsTabBtnEl.classList.toggle('hidden', !ownerMode);
-  }
-  if (!ownerMode && settingsTabSectionEl) {
-    settingsTabSectionEl.classList.add('hidden');
-  }
+  if (settingsTabBtnEl) settingsTabBtnEl.classList.toggle('hidden', !ownerMode);
+  if (!ownerMode && settingsTabSectionEl) settingsTabSectionEl.classList.add('hidden');
   switchToTab('auditTab');
 }
 
@@ -1375,23 +805,13 @@ function revealAppShell(role) {
 function enterAppWithSplash(role) {
   hideSplashImmediately();
   splashScreenEl.classList.add('active');
-
-  splashTimer = setTimeout(() => {
+  const finish = () => {
     splashScreenEl.classList.add('fade-out');
     revealAppShell(role);
-    splashFinishTimer = setTimeout(() => {
-      splashScreenEl.classList.remove('active', 'fade-out');
-    }, 620);
-  }, 1650);
-
-  splashScreenEl.onclick = () => {
-    if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
-    splashScreenEl.classList.add('fade-out');
-    revealAppShell(role);
-    splashFinishTimer = setTimeout(() => {
-      splashScreenEl.classList.remove('active', 'fade-out');
-    }, 620);
+    splashFinishTimer = setTimeout(() => splashScreenEl.classList.remove('active', 'fade-out'), 620);
   };
+  splashTimer = setTimeout(finish, 1650);
+  splashScreenEl.onclick = () => { if (splashTimer) clearTimeout(splashTimer); finish(); };
 }
 
 function showLoginAlert(msg, isInfo = false) {
@@ -1418,7 +838,9 @@ async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     showToast('تم النسخ إلى الحافظة بنجاح', 'success', 2000);
-  } catch (_) {}
+  } catch (_) {
+    showToast('تعذر النسخ تلقائياً', 'error', 2000);
+  }
 }
 
 function showLoginScreen() {
@@ -1432,45 +854,27 @@ function showLoginScreen() {
 loginFormEl.addEventListener('submit', (e) => {
   e.preventDefault();
   const password = document.getElementById('loginPassInput').value;
-
-  if (!password) {
-    showLoginAlert('يرجى إدخال كلمة المرور.');
-    return;
-  }
-
+  if (!password) return showLoginAlert('يرجى إدخال كلمة المرور.');
   if (password === getAdminPass()) {
     hideLoginAlert();
     enterAppWithSplash('owner');
     showToast('مرحباً بالمشرف', 'gold');
     return;
   }
-
   if (password === getEmployeePass()) {
-    if (!isEmployeeAccessEnabled()) {
-      showLoginAlert('دخول الموظف معطل حالياً من قِبل المشرف.');
-      return;
-    }
+    if (!isEmployeeAccessEnabled()) return showLoginAlert('دخول الموظف معطل حالياً من قِبل المشرف.');
     hideLoginAlert();
     enterAppWithSplash('employee');
     showToast('مرحباً بالموظف', 'gold');
     return;
   }
-
   showLoginAlert('كلمة المرور غير صحيحة.');
 });
 
 document.getElementById('logoutBtn').addEventListener('click', showLoginScreen);
+document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchToTab(btn.dataset.tab)));
 
-document.querySelectorAll('.tab-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    switchToTab(btn.dataset.tab);
-  });
-});
-
-document.getElementById('pickLogoBtn').addEventListener('click', () => {
-  if (!isOwner()) return;
-  logoPickerEl.click();
-});
+document.getElementById('pickLogoBtn').addEventListener('click', () => { if (isOwner()) logoPickerEl.click(); });
 logoPickerEl.addEventListener('change', (e) => {
   if (!isOwner()) return;
   const file = e.target.files && e.target.files[0];
@@ -1491,36 +895,21 @@ document.getElementById('resetLogoBtn').addEventListener('click', () => {
   showToast('تمت استعادة اللوقو الافتراضي', 'gold');
 });
 
-document.getElementById('replaySplashBtn').addEventListener('click', () => {
-  if (!isOwner()) return;
-  enterAppWithSplash(currentRole);
-});
+document.getElementById('replaySplashBtn').addEventListener('click', () => { if (isOwner()) enterAppWithSplash(currentRole); });
 
 document.getElementById('savePassBtn').addEventListener('click', () => {
   if (!isOwner()) return;
   const adminVal = document.getElementById('newAdminPassInput').value;
-  const employeeVal = document.getElementById('newEmployeePassInput').value;
-
-  if (!adminVal && !employeeVal) {
-    showToast('أدخل كلمة مرور جديدة لحفظها', 'error');
-    return;
-  }
-
+  const empVal = document.getElementById('newEmployeePassInput').value;
+  if (!adminVal && !empVal) return showToast('أدخل كلمة مرور جديدة لحفظها', 'error');
   if (adminVal) {
-    if (adminVal.length < 4) {
-      showToast('كلمة مرور المشرف يجب أن تكون 4 أحرف على الأقل', 'error');
-      return;
-    }
+    if (adminVal.length < 4) return showToast('كلمة مرور المشرف يجب أن تكون 4 أحرف على الأقل', 'error');
     localStorage.setItem(STORAGE_KEYS.adminPass, adminVal);
   }
-  if (employeeVal) {
-    if (employeeVal.length < 4) {
-      showToast('كلمة مرور الموظف يجب أن تكون 4 أحرف على الأقل', 'error');
-      return;
-    }
-    localStorage.setItem(STORAGE_KEYS.employeePass, employeeVal);
+  if (empVal) {
+    if (empVal.length < 4) return showToast('كلمة مرور الموظف يجب أن تكون 4 أحرف على الأقل', 'error');
+    localStorage.setItem(STORAGE_KEYS.employeePass, empVal);
   }
-
   document.getElementById('newAdminPassInput').value = '';
   document.getElementById('newEmployeePassInput').value = '';
   showToast('تم حفظ كلمات المرور بنجاح', 'success');
@@ -1534,15 +923,17 @@ function renderAccessSettings() {
 
 employeeAccessBtnEl.addEventListener('click', () => {
   if (!isOwner()) return;
-  const nextState = !isEmployeeAccessEnabled();
-  localStorage.setItem(STORAGE_KEYS.employeeAccess, String(nextState));
+  const next = !isEmployeeAccessEnabled();
+  localStorage.setItem(STORAGE_KEYS.employeeAccess, String(next));
   renderAccessSettings();
-  showToast(nextState ? 'تم تفعيل دخول الموظف' : 'تم إيقاف دخول الموظف', nextState ? 'success' : 'gold');
+  showToast(next ? 'تم تفعيل دخول الموظف' : 'تم إيقاف دخول الموظف', next ? 'success' : 'gold');
 });
 
+/* ===== تنظيف وتصنيف نصوص OrcaBot ===== */
 function cleanDisplay(str) {
-  return (str || '')
-    .replace(/[\u200e\u200f\u200b\u200c\u200d\uFEFF]/g, ' ')
+  return String(str || '')
+    .replace(/[\u200e\u200f\u200b\u200c\u200d\uFEFF\u2800\u2060]/g, ' ')
+    .replace(/\*+/g, '')
     .replace(/^[:：\-–—•·\s]+/, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -1552,42 +943,45 @@ function stripArabicDiacritics(str) {
   return String(str || '').replace(/[\u064B-\u065F\u0670]/g, '');
 }
 
+function isBotHeaderOrTimestampLine(line) {
+  const t = String(line || '')
+    .replace(/[\u200e\u200f\u200b\u200c\u200d\uFEFF\u2800\u2060]/g, ' ')
+    .trim();
+  if (!t) return true;
+  if (/^(?:-+\s*)?OrcaBot(?:\s+APP)?$/i.test(t)) return true;
+  if (/^APP$/i.test(t)) return true;
+  if (/^(?:—|–|-)?\s*(?:Today|Yesterday)\s+at\b/i.test(t)) return true;
+  if (/^(?:—|–|-)?\s*\d{1,2}\/\d{1,2}\/\d{4}\s+\d{1,2}:\d{2}\s*(?:AM|PM)?$/i.test(t)) return true;
+  if (/^(?:—|–|-)?\s*\d{1,2}:\d{2}\s*(?:AM|PM)$/i.test(t)) return true;
+  if (/^(?:AM|PM)\s*\d{1,2}:\d{2}$/i.test(t)) return true;
+  if (/^📊\s*قيّم|^👥\s*تقييمات الأعضاء/i.test(t)) return true;
+  return false;
+}
+
 function isRankOrNoEvalText(str) {
   const s = normKey(stripArabicDiacritics(str)).replace(/\s+/g, '');
   return (
     s.includes('لايمكنالتقييم') ||
     s.includes('لايمكنالتقيم') ||
+    s.includes('لايمكنتقييمه') ||
     s.includes('لميكملالمده') ||
+    s.includes('لميكمالمدة') ||
+    s.includes('لميكمالمده') ||
     s.includes('عدماكمالالمده') ||
-    s === 'تمتقييمه' ||
+    s.includes('عدماكمالمدة') ||
+    s.includes('تعذرالتقييم') ||
+    s.includes('لااستطيع') ||
     s.startsWith('تمتقييمه') ||
-    (s.includes('بسبب') && (s.includes('الرتبه') || s.includes('الررتبه') || s.includes('الرتب') || s.includes('الوقت')))
+    (s.includes('بسبب') && (s.includes('الرتبه') || s.includes('الرتب') || s.includes('الوقت')))
   );
 }
 
 function normalizePositive(str) {
   return normKey(stripArabicDiacritics(str))
-    .replace(/[⭐⭐️★☆]/g, '')
+    .replace(/[⭐⭐️🌟★☆🛑]/g, '')
+    .replace(/\b(ممتاز|جيد|جدا|في|من|على|مع|بـ|ب)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-function isBotHeaderOrTimestampLine(line) {
-  const t = String(line || '').trim();
-  if (!t) return true;
-  if (/^(?:-+\s*)?OrcaBot(?:\s+APP)?$/i.test(t)) return true;
-  if (/^APP$/i.test(t)) return true;
-  if (/^(?:—|–|-)\s*(?:Today|Yesterday)\s+at\b/i.test(t)) return true;
-  if (/^(?:Today|Yesterday)\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)?$/i.test(t)) return true;
-  return false;
-}
-
-function isBotJunkPositive(str) {
-  const s = String(str || '').trim();
-  if (!s) return true;
-  if (/^(?:-+\s*)?OrcaBot(?:\s+APP)?(?:\s*(?:—|–|-)\s*(?:Today|Yesterday)\s+at.*)?$/i.test(s)) return true;
-  if (/^(?:—|–|-)?\s*(?:Today|Yesterday)\s+at\s+\d{1,2}:\d{2}\s*(?:AM|PM)?$/i.test(s)) return true;
-  return false;
 }
 
 function parseSingleReport(block) {
@@ -1596,7 +990,7 @@ function parseSingleReport(block) {
     .map((l) => l.trim())
     .filter((l) => !isBotHeaderOrTimestampLine(l));
 
-  const idMatch = block.match(/#(\d+)/) || (lines[0] && lines[0].match(/^\s*(\d{3,})\s*$/));
+  const idMatch = block.match(/#(\d+)/);
   const reportId = idMatch ? `#${idMatch[1]}` : '#غير_معروف';
 
   let supName = 'غير معروف';
@@ -1661,26 +1055,39 @@ function parseSingleReport(block) {
 function finalizeMember(m, list) {
   const fullEval = m.evalLines.join(' ').trim();
   const hasNoEval = isRankOrNoEvalText(fullEval);
-  const parts = hasNoEval
+
+  const negatives = [];
+  const negMatches = fullEval.match(/🛑[^\n⭐⭐️🌟★☆]*/g) || [];
+  for (const nm of negMatches) {
+    const cleanedNeg = cleanDisplay(nm.replace(/🛑/g, ''));
+    if (cleanedNeg) negatives.push(cleanedNeg);
+  }
+
+  const withoutNeg = fullEval.replace(/🛑[^\n⭐⭐️🌟★☆]*/g, ' ');
+  const hasStarMarker = /[⭐⭐️🌟★]/.test(withoutNeg);
+
+  const positives = hasNoEval
     ? []
-    : fullEval
-        .split(/[⭐⭐️]+/)
+    : withoutNeg
+        .split(/[⭐⭐️🌟★]+/)
         .map((s) => cleanDisplay(s))
-        .filter((s) => s.length > 1 && !isRankOrNoEvalText(s) && !isBotJunkPositive(s));
+        .filter((s) => s.length > 1 && !isRankOrNoEvalText(s) && !isBotHeaderOrTimestampLine(s));
 
   list.push({
     name: m.name,
     rating: m.rating,
     role: m.role,
     id: m.id,
-    positives: parts,
+    positives,
+    negatives,
+    hasStarMarker,
     hasNoEval,
     rawText: fullEval
   });
 }
 
 function buildReportCard(item, dupSet) {
-  const { rep, errors, hasError, copySummary } = item;
+  const { rep, errors, warnings, hasError, copySummary } = item;
   const supKey = getSupervisorKey(rep);
   const isSelected = supKey ? selectedSupervisorKeys.has(supKey) : false;
 
@@ -1693,12 +1100,7 @@ function buildReportCard(item, dupSet) {
   const left = document.createElement('div');
   const title = document.createElement('div');
   title.className = 'report-title';
-  title.innerHTML = `
-    <span>${rep.reportId}</span>
-    <span>•</span>
-    <span>${rep.supName}</span>
-    ${rep.supId ? `<span class="id-pill">ID: ${rep.supId}</span>` : ''}
-  `;
+  title.innerHTML = `<span>${rep.reportId}</span><span>•</span><span>${rep.supName}</span>${rep.supId ? `<span class="id-pill">ID: ${rep.supId}</span>` : ''}`;
 
   if (supKey) {
     const selectLabel = document.createElement('label');
@@ -1707,19 +1109,14 @@ function buildReportCard(item, dupSet) {
     checkbox.type = 'checkbox';
     checkbox.checked = isSelected;
     checkbox.addEventListener('change', () => {
-      if (checkbox.checked) {
-        selectedSupervisorKeys.add(supKey);
-      } else {
-        selectedSupervisorKeys.delete(supKey);
-      }
+      if (checkbox.checked) selectedSupervisorKeys.add(supKey);
+      else selectedSupervisorKeys.delete(supKey);
       syncSelectionUI();
       renderFilteredResults();
       renderViolatorsByCount(violatorMapCache);
     });
-    const span = document.createElement('span');
-    span.textContent = 'تحديد المشرف';
     selectLabel.appendChild(checkbox);
-    selectLabel.appendChild(span);
+    selectLabel.appendChild(document.createTextNode('تحديد المشرف'));
     title.appendChild(selectLabel);
   }
 
@@ -1731,7 +1128,6 @@ function buildReportCard(item, dupSet) {
     <span class="meta-pill">التقييم العام: <strong>${rep.overallRating}</strong></span>
     <span class="meta-pill">الأعضاء: <strong>${rep.members.length}</strong></span>
   `;
-
   left.appendChild(title);
   left.appendChild(meta);
 
@@ -1763,25 +1159,29 @@ function buildReportCard(item, dupSet) {
   if (hasError) {
     const vBox = document.createElement('div');
     vBox.className = 'violations-box';
-
-    const vTitle = document.createElement('div');
-    vTitle.className = 'violations-title';
-    vTitle.textContent = `تم رصد (${errors.length}) مخالفة لآلية التقييم:`;
-    vBox.appendChild(vTitle);
-
+    vBox.innerHTML = `<div class="violations-title">تم رصد (${errors.length}) مخالفة لآلية التقييم:</div>`;
     for (const err of errors) {
       const div = document.createElement('div');
       div.className = 'violation-item';
       div.textContent = err;
       vBox.appendChild(div);
     }
-
     card.appendChild(vBox);
   } else {
-    const cleanDiv = document.createElement('div');
-    cleanDiv.className = 'clean-banner';
-    cleanDiv.textContent = 'التقرير سليم ومطابق لضوابط التقييم ولا يوجد تكرار.';
-    card.appendChild(cleanDiv);
+    card.innerHTML += `<div class="clean-banner">التقرير سليم ومطابق لضوابط التقييم ولا يوجد تكرار.</div>`;
+  }
+
+  if (warnings && warnings.length > 0) {
+    const wBox = document.createElement('div');
+    wBox.className = 'warnings-box';
+    wBox.innerHTML = `<div class="warnings-title">تنبيهات تنسيق / ملاحظات (${warnings.length}):</div>`;
+    for (const w of warnings) {
+      const div = document.createElement('div');
+      div.className = 'warning-item';
+      div.textContent = w;
+      wBox.appendChild(div);
+    }
+    card.appendChild(wBox);
   }
 
   const grid = document.createElement('div');
@@ -1790,31 +1190,34 @@ function buildReportCard(item, dupSet) {
   for (const m of rep.members) {
     const mCard = document.createElement('div');
     mCard.className = 'member-card';
-
-    const mTop = document.createElement('div');
-    mTop.className = 'member-top';
-    mTop.innerHTML = `
-      <div>
-        <div class="member-name">${m.name}</div>
-        <div class="member-sub">${m.role || ''} ${m.id ? `• ${m.id}` : ''}</div>
+    mCard.innerHTML = `
+      <div class="member-top">
+        <div>
+          <div class="member-name">${m.name}</div>
+          <div class="member-sub">${m.role || ''} ${m.id ? `• ${m.id}` : ''}</div>
+        </div>
+        <span class="meta-pill">${m.rating}/5 ⭐</span>
       </div>
-      <span class="meta-pill">${m.rating}/5 ⭐</span>
     `;
-    mCard.appendChild(mTop);
 
     const ul = document.createElement('ul');
     ul.className = 'pos-list';
 
     if (m.positives.length > 0) {
       for (const p of m.positives) {
-        const norm = normalizePositive(p);
-        const isDup = dupSet.has(norm);
         const li = document.createElement('li');
-        if (isDup) li.className = 'dup-box';
+        if (dupSet.has(normalizePositive(p))) li.className = 'dup-box';
         li.textContent = `${p} ⭐`;
         ul.appendChild(li);
       }
-    } else {
+    }
+    for (const neg of (m.negatives || [])) {
+      const li = document.createElement('li');
+      li.className = 'neg-box';
+      li.textContent = `🛑 ${neg}`;
+      ul.appendChild(li);
+    }
+    if (m.positives.length === 0 && (!m.negatives || m.negatives.length === 0)) {
       const li = document.createElement('li');
       li.className = 'member-sub';
       li.textContent = m.rawText || 'لا توجد إيجابيات مسجلة';
@@ -1830,25 +1233,9 @@ function buildReportCard(item, dupSet) {
 }
 
 function getItemSearchHaystack(item) {
-  const { rep, errors } = item;
-  const memberStrings = (rep.members || []).flatMap((m) => [
-    m.name,
-    m.role,
-    m.id,
-    m.rawText,
-    ...(m.positives || [])
-  ]);
-  return normKey([
-    rep.reportId,
-    rep.reportId.replace(/^#/, ''),
-    rep.supName,
-    rep.supId,
-    rep.unit,
-    rep.duration,
-    rep.overallRating,
-    ...memberStrings,
-    ...(errors || [])
-  ].join(' '));
+  const { rep, errors, warnings } = item;
+  const memberStrings = (rep.members || []).flatMap((m) => [m.name, m.role, m.id, m.rawText, ...(m.positives || [])]);
+  return normKey([rep.reportId, rep.reportId.replace(/^#/, ''), rep.supName, rep.supId, rep.unit, rep.duration, rep.overallRating, ...memberStrings, ...(errors || []), ...(warnings || [])].join(' '));
 }
 
 function renderFilteredResults() {
@@ -1866,6 +1253,8 @@ function renderFilteredResults() {
   const qNorm = normKey(rawQuery.replace(/^#/, ''));
 
   const filtered = analyzedItemsCache.filter((it) => {
+    if (statusFilterMode === 'violators' && !it.hasError) return false;
+    if (statusFilterMode === 'clean' && it.hasError) return false;
     if (filterOnlySelectedReports) {
       const supKey = getSupervisorKey(it.rep);
       if (!supKey || !selectedSupervisorKeys.has(supKey)) return false;
@@ -1877,30 +1266,25 @@ function renderFilteredResults() {
   searchCountBadgeEl.textContent = `النتائج: ${filtered.length} من ${analyzedItemsCache.length}`;
 
   if (filtered.length === 0) {
-    const emptyMsg = filterOnlySelectedReports
-      ? 'لا توجد تقارير مطابقة ضمن المشرفين المحددين.'
-      : `لا توجد تقارير مطابقة للبحث "${rawQuery}".`;
-    resultsContainer.innerHTML = `<div class="violations-box"><div class="violation-item">${emptyMsg}</div></div>`;
+    resultsContainer.innerHTML = `<div class="violations-box"><div class="violation-item">لا توجد تقارير مطابقة للتصفية أو البحث الحالي.</div></div>`;
     return;
   }
 
-  filtered.forEach((it) => {
-    resultsContainer.appendChild(buildReportCard(it, it.dupSet));
-  });
+  filtered.forEach((it) => resultsContainer.appendChild(buildReportCard(it, it.dupSet)));
 }
 
-reportSearchInputEl.addEventListener('input', renderFilteredResults);
-clearSearchBtnEl.addEventListener('click', () => {
-  reportSearchInputEl.value = '';
-  renderFilteredResults();
-  reportSearchInputEl.focus();
+document.querySelectorAll('.status-filter-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    statusFilterMode = btn.dataset.status;
+    renderFilteredResults();
+  });
 });
 
+reportSearchInputEl.addEventListener('input', renderFilteredResults);
+clearSearchBtnEl.addEventListener('click', () => { reportSearchInputEl.value = ''; renderFilteredResults(); reportSearchInputEl.focus(); });
+
 filterSelectedReportsBtnEl.addEventListener('click', () => {
-  if (!filterOnlySelectedReports && selectedSupervisorKeys.size === 0) {
-    showToast('حدد مشرفاً واحداً على الأقل أولاً', 'error');
-    return;
-  }
+  if (!filterOnlySelectedReports && selectedSupervisorKeys.size === 0) return showToast('حدد مشرفاً واحداً على الأقل أولاً', 'error');
   filterOnlySelectedReports = !filterOnlySelectedReports;
   renderFilteredResults();
 });
@@ -1918,16 +1302,7 @@ clearSelectedReportsBtnEl.addEventListener('click', () => {
 function formatNameWithLines(rawName) {
   const cleaned = cleanDisplay(rawName);
   const tagMatch = cleaned.match(/^(\[[A-Za-z0-9\-]+\])\s*(.+)$/);
-  if (tagMatch) {
-    return `${tagMatch[1]}<br>${tagMatch[2]}`;
-  }
-  return cleaned;
-}
-
-function formatReportTag(reportId) {
-  const cleanId = String(reportId || '').trim();
-  const formatted = cleanId.startsWith('#') ? cleanId : `#${cleanId}`;
-  return `${formatted}`;
+  return tagMatch ? `${tagMatch[1]}<br>${tagMatch[2]}` : cleaned;
 }
 
 function renderViolatorsByCount(violatorMap) {
@@ -1941,7 +1316,6 @@ function renderViolatorsByCount(violatorMap) {
   }
 
   const selectedViolators = people.filter((p) => selectedSupervisorKeys.has(p.key));
-
   const buckets = new Map();
   for (const p of people) {
     const count = p.reports.size;
@@ -1950,15 +1324,11 @@ function renderViolatorsByCount(violatorMap) {
   }
 
   const sortedCounts = Array.from(buckets.keys()).sort((a, b) => a - b);
-  if (activeViolatorCountTab === 'SELECTED' && selectedViolators.length === 0) {
-    activeViolatorCountTab = sortedCounts[0];
-  } else if (!sortedCounts.includes(activeViolatorCountTab) && activeViolatorCountTab !== 'SELECTED') {
-    activeViolatorCountTab = sortedCounts[0];
-  }
+  if (activeViolatorCountTab === 'SELECTED' && selectedViolators.length === 0) activeViolatorCountTab = sortedCounts[0];
+  else if (!sortedCounts.includes(activeViolatorCountTab) && activeViolatorCountTab !== 'SELECTED') activeViolatorCountTab = sortedCounts[0];
 
   const subTabsBar = document.createElement('div');
   subTabsBar.className = 'violator-subtabs';
-
   const stage = document.createElement('div');
 
   function drawStage(tabKey) {
@@ -1982,21 +1352,13 @@ function renderViolatorsByCount(violatorMap) {
 
     const heading = document.createElement('div');
     heading.className = 'violator-bucket-heading';
-    if (isSelectedTab) {
-      heading.innerHTML = `المشرفون المخالفون المحددين <span>(${list.length} مشرف)</span>`;
-    } else {
-      heading.innerHTML = `عدد تقارير الإشراف المخالفة: ${tabKey} <span>(${list.length} مشرف)</span>`;
-    }
+    heading.innerHTML = isSelectedTab
+      ? `المشرفون المخالفون المحددين <span>(${list.length} مشرف)</span>`
+      : `عدد تقارير الإشراف المخالفة: ${tabKey} <span>(${list.length} مشرف)</span>`;
 
     topRow.appendChild(copyAllBtn);
     topRow.appendChild(heading);
     bucketCard.appendChild(topRow);
-
-    if (list.length === 0) {
-      bucketCard.innerHTML += '<p class="muted" style="margin:0;">لا يوجد مشرفون مخالفون ضمن التحديد الحالي.</p>';
-      stage.appendChild(bucketCard);
-      return;
-    }
 
     const grid = document.createElement('div');
     grid.className = 'violator-grid';
@@ -2007,48 +1369,28 @@ function renderViolatorsByCount(violatorMap) {
 
       const idCol = document.createElement('div');
       idCol.className = 'violator-id-col';
-
       if (person.id) {
         const chip = document.createElement('div');
         chip.className = 'violator-id-chip';
         chip.textContent = person.id;
-
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'violator-copy-btn';
         copyBtn.textContent = 'Copy ID';
         copyBtn.addEventListener('click', () => copyText(person.id));
-
         idCol.appendChild(chip);
         idCol.appendChild(copyBtn);
       } else {
-        const chip = document.createElement('div');
-        chip.className = 'violator-id-chip';
-        chip.textContent = 'بدون ID';
-        idCol.appendChild(chip);
+        idCol.innerHTML = `<div class="violator-id-chip">بدون ID</div>`;
       }
 
       const infoCol = document.createElement('div');
       infoCol.className = 'violator-info-col';
-
-      const nameDiv = document.createElement('div');
-      nameDiv.className = 'violator-person-name';
-      nameDiv.innerHTML = formatNameWithLines(person.name);
-
-      const subLabel = document.createElement('div');
-      subLabel.className = 'violator-sub-label';
-      subLabel.textContent = 'التقارير المخالفة';
-
-      const reportsList = Array.from(person.reports);
-      const repTag = document.createElement('div');
-      repTag.className = 'violator-report-tag';
-      repTag.innerHTML = reportsList
-        .map((rId) => formatReportTag(rId))
-        .join(' ، ');
-
-      infoCol.appendChild(nameDiv);
-      infoCol.appendChild(subLabel);
-      infoCol.appendChild(repTag);
+      infoCol.innerHTML = `
+        <div class="violator-person-name">${formatNameWithLines(person.name)}</div>
+        <div class="violator-sub-label">التقارير المخالفة</div>
+        <div class="violator-report-tag">${Array.from(person.reports).join(' ، ')}</div>
+      `;
 
       tile.appendChild(idCol);
       tile.appendChild(infoCol);
@@ -2059,7 +1401,6 @@ function renderViolatorsByCount(violatorMap) {
     stage.appendChild(bucketCard);
   }
 
-  // تبويب المحددين (ينحصر في المخالفين فقط)
   const selectedBtn = document.createElement('button');
   selectedBtn.type = 'button';
   selectedBtn.className = `subtab-btn ${activeViolatorCountTab === 'SELECTED' ? 'active' : ''}`;
@@ -2093,10 +1434,7 @@ function renderViolatorsByCount(violatorMap) {
 
 function runAnalysis() {
   const raw = document.getElementById('reportsInput').value.trim();
-  if (!raw) {
-    showToast('الرجاء لصق نص التقارير أولاً', 'error');
-    return;
-  }
+  if (!raw) return showToast('الرجاء لصق نص التقارير أولاً', 'error');
 
   const blocks = raw
     .split(/(?=(?:🛡️\s*تقرير إشراف|تقرير إشراف\s*·|^\s*#?\d{3,}\s*\r?\n\s*المشرف))/gm)
@@ -2110,12 +1448,17 @@ function runAnalysis() {
     violatorMapCache = new Map();
     searchBarSectionEl.classList.add('hidden');
     resultsContainer.innerHTML = '<div class="violations-box"><div class="violation-item">لم يتم التعرف على أي تقرير إشراف في النص المدخل.</div></div>';
-    document.getElementById('violatorsContainer').innerHTML = '<p class="muted">لم يتم العثور على تقارير صالحة للتحليل.</p>';
-    showToast('لم يتم التعرف على أي تقرير إشراف', 'error');
-    return;
+    return showToast('لم يتم التعرف على أي تقرير إشراف', 'error');
   }
 
   const parsedReports = blocks.map(parseSingleReport);
+  const reportIdCounts = new Map();
+  for (const r of parsedReports) {
+    if (r.reportId !== '#غير_معروف') {
+      reportIdCounts.set(r.reportId, (reportIdCounts.get(r.reportId) || 0) + 1);
+    }
+  }
+
   let cleanCount = 0;
   let errorCount = 0;
   let totalMembers = 0;
@@ -2126,28 +1469,26 @@ function runAnalysis() {
     const k = getSupervisorKey(rep);
     if (!k) return;
     if (!violatorMap.has(k)) {
-      violatorMap.set(k, {
-        key: k,
-        name: cleanDisplay(rep.supName) || 'مشرف غير معروف',
-        id: cleanDisplay(rep.supId),
-        reports: new Set()
-      });
+      violatorMap.set(k, { key: k, name: cleanDisplay(rep.supName) || 'مشرف غير معروف', id: cleanDisplay(rep.supId), reports: new Set() });
     }
     const entry = violatorMap.get(k);
     if (!entry.id && rep.supId) entry.id = cleanDisplay(rep.supId);
-    if (rep.supName && (!entry.name || entry.name === 'مشرف غير معروف')) entry.name = cleanDisplay(rep.supName);
     entry.reports.add(rep.reportId);
   }
 
   for (const rep of parsedReports) {
     totalMembers += rep.members.length;
     const errors = [];
+    const warnings = [];
     const dupSet = new Set();
     const seenInReport = new Map();
 
+    if ((reportIdCounts.get(rep.reportId) || 0) > 1) {
+      warnings.push(`رقم التقرير (${rep.reportId}) مكرر في الدفعة المنسوخة (${reportIdCounts.get(rep.reportId)} مرات).`);
+    }
+
     for (const m of rep.members) {
       const seenInMember = new Set();
-
       for (const p of m.positives) {
         const norm = normalizePositive(p);
         if (!norm || isRankOrNoEvalText(p)) continue;
@@ -2174,31 +1515,31 @@ function runAnalysis() {
         if (m.positives.length > 5) {
           errors.push(`العسكري (${m.name}) لديه (${m.positives.length}) إيجابيات والحد الأقصى المسموح 5.`);
         }
-        if (m.rating > 0 && m.positives.length !== m.rating) {
+        if (m.rating > 0 && !m.hasStarMarker && m.rawText) {
+          warnings.push(`العسكري (${m.name}) مسجّل (${m.rating}/5) لكن نص التقييم بدون نجمة ⭐.`);
+        } else if (m.rating > 0 && m.positives.length !== m.rating) {
           errors.push(`عدم تطابق النجوم عند (${m.name}): التقييم المسجل (${m.rating}/5) بينما عدد الإيجابيات ذات النجمة (${m.positives.length}).`);
         }
       }
     }
 
     const hasError = errors.length > 0;
-    if (hasError) {
-      errorCount++;
-      recordSupervisorViolation(rep);
-    } else {
-      cleanCount++;
-    }
+    if (hasError) { errorCount++; recordSupervisorViolation(rep); }
+    else { cleanCount++; }
 
     const copySummary = [
       `تقرير إشراف ${rep.reportId}`,
       `المشرف: ${rep.supName}${rep.supId ? ` (${rep.supId})` : ''}`,
       `التوزيعة: ${rep.unit} | التقييم العام: ${rep.overallRating}`,
-      ...(errors.length ? ['المخالفات:', ...errors.map((e) => `- ${e}`)] : ['لا توجد مخالفات.'])
+      ...(errors.length ? ['المخالفات:', ...errors.map((e) => `- ${e}`)] : ['لا توجد مخالفات.']),
+      ...(warnings.length ? ['تنبيهات:', ...warnings.map((w) => `- ${w}`)] : [])
     ].join('\n');
 
-    analyzedItemsCache.push({ rep, errors, hasError, copySummary, dupSet });
+    analyzedItemsCache.push({ rep, errors, warnings, hasError, copySummary, dupSet });
   }
 
   violatorMapCache = violatorMap;
+  statusFilterMode = 'all';
   renderFilteredResults();
   renderViolatorsByCount(violatorMap);
 
@@ -2208,7 +1549,7 @@ function runAnalysis() {
   animateCounter(document.getElementById('kpiErrors'), errorCount, 720);
   animateCounter(document.getElementById('kpiMembers'), totalMembers, 820);
 
-  document.getElementById('statusHint').textContent = `تم فحص ${parsedReports.length} تقرير • ${errorCount} بها مخالفات`;
+  document.getElementById('statusHint').textContent = `تم فحص ${parsedReports.length} تقرير • ${errorCount} مخالف • ${cleanCount} سليم`;
   showToast(`تم فحص ${parsedReports.length} تقرير بنجاح`, 'gold', 2400);
 }
 
@@ -2218,6 +1559,7 @@ document.getElementById('clearAllBtn').addEventListener('click', () => {
   violatorMapCache = new Map();
   selectedSupervisorKeys.clear();
   filterOnlySelectedReports = false;
+  statusFilterMode = 'all';
   activeViolatorCountTab = null;
   syncSelectionUI();
   reportSearchInputEl.value = '';
